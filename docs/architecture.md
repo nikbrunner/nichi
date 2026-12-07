@@ -46,7 +46,7 @@ src/
   partials/      compositions without own styles
   routes/        TanStack Router routes
 src-tauri/       thin shell: folder picker, fs scope, window
-docs/            product.md, architecture.md, keymap.json
+docs/            product.md, architecture.md, roadmap.md
 ```
 
 Rules:

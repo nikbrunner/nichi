@@ -4,6 +4,18 @@ A calendar and journal in one. A day is planned as time, written in like a noteb
 
 The design was explored in a web prototype: https://claude.ai/artifact/5hSyFeaG2F7xsZSVw34CSP (principles, features, stories, keys, marks, glossary and the lab page with layout experiments). This repo is the real app; the prototype is reference.
 
+## Goal
+
+nichi is where you plan and write your days: at the desk, and on the phone to capture and read back. It works when you use it every day on both.
+
+## Non-goals
+
+- A second brain or knowledge base, as Obsidian is. nichi is a calendar and journal, and its notes and links serve the days.
+- Planning for a team. nichi plans one person's time.
+- Sharing days or notes with other people.
+- A hosted service. Sync runs on a server you host yourself. A service for other people is stage 8 at the earliest.
+- The vim layer on mobile.
+
 ## Principles
 
 Every feature is measured against these.
@@ -21,32 +33,7 @@ Every feature is measured against these.
 
 ## Glossary
 
-One meaning per word.
-
-### Elements
-
-| Term | Meaning |
-| --- | --- |
-| Block | A span of time on the timeline, or the one anytime block above it, which has no time. Holds any number of lines. |
-| Block range | Several blocks next to each other. |
-| Line range | Characters or lines inside one block, never past it. |
-| Time block | Time you assign yourself. Moved and stretched often, never overlapping another. Lives in the time block column. |
-| Calendar event | A commitment from a calendar, often with other people. Rarely moves. Shown as the background of the blocks it covers, in its calendar's hue. |
-| Time block column | The column between the ruler and the text that holds the time blocks. |
-| Text column | The column with the blocks' lines, right of the time block column. |
-| Slot | Where something being placed lands on the timeline. |
-
-### Modes
-
-| Mode | Meaning |
-| --- | --- |
-| Block mode | The top level. The cursor is on a whole block. |
-| Block visual mode | Selects a block range. `V` in block mode. |
-| Normal mode | One level down, inside a block: vim normal mode. |
-| Insert mode | Typing inside one block. |
-| Visual mode | Selects a line range, as in vim. |
-| Place mode | Moves something being scheduled over the timeline until `Enter` puts it into a slot. |
-| Day picker | Chooses a day for something being scheduled. |
+Every term in this document has one meaning, defined in [`GLOSSARY.md`](../GLOSSARY.md).
 
 ## Entries
 
@@ -58,62 +45,120 @@ One meaning per word.
 
 ## Layout
 
-- A day is the anytime pane pinned above a timeline.
-- The timeline has an hour ruler, the time block column and the text column.
+- The anytime block is pinned above the timeline.
+- The timeline pane has the ruler, the plan and the log.
 - Resolution goes from 1 h to 5 min. Zooming keeps the cursor's place on screen.
 - The first version has time blocks only. Calendar events come with a real calendar connection later.
 - Notes can belong to a time block, to a calendar event (linked by the event's id, never written into the event description), or to no range at all.
-- How notes on overlapping ranges are laid out is undecided, and it gets decided through daily use, not up front. The current favourite is dynamic columns: ranges share one column until they overlap, a day gets as many lanes as its deepest overlap, and loose notes stay in the text column. The prototype's lab page draws the cases.
+- How notes on overlapping ranges are laid out is undecided, and it gets decided through daily use, not up front. The current favourite is dynamic columns: ranges share one column until they overlap, a day gets as many lanes as its deepest overlap, and loose notes stay in the log. The prototype's lab page draws the cases.
+- Today's date shows as a static header at the top of the anytime block: day number and weekday in the serif, month, year and week small in the mono. Not editable, outside the document. Custom H1s in the document stay.
+- The week strip uses the full width of the header row.
+- The resolution switch sits next to the timeline, not in the header.
+- The layout adapts from a wide desktop window down to a phone screen.
+- The current favourite treats panes as tiles. The desktop shows them side by side. A phone shows one at a time, as on the iOS home screen and in Rex's mobile app: swipe sideways between panes, scroll up and down between days. It gets decided when the mobile views are designed.
 
 ## Features
 
-Status as of the web prototype. Which stage builds what is in [`roadmap.md`](./roadmap.md). IDs stay stable.
+What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which order they get built. Each feature links its GitHub issue once it has one.
 
-| ID | Feature | Prototype |
-| --- | --- | --- |
-| F1 | A day: an untimed anytime area above a timeline. | built |
-| F2 | Resolution from 1 h to 5 min; zooming keeps the cursor's place on screen. | built |
-| F3 | Step to the previous or next day; jump back to now. | built |
-| F4 | The current time, in the time column. | built |
-| F5 | A week view. | not built |
-| F6 | Split a block or join it with its neighbour, without changing the rest of the day. | built |
-| F7 | Select a range of blocks. | built |
-| F8 | Edit a block's lines with vim. | built |
-| F9 | Types: task, note, idea, plain. | built |
-| F10 | Task states: open, started, done, migrated, scheduled, dropped. | partly: nothing sets scheduled |
-| F11 | Change type and state with a key, anywhere inside a block. | built |
-| F12 | Lists as in markdown (see Entries). | built |
-| F13 | Type and state beside the text, in their own column. | partly: stored as characters in the text |
-| F14 | Lists that belong to no day. | not built |
-| F15 | Create, rename, move, stretch and remove time blocks; growing one pushes the next. | built |
-| F16 | Events from several calendars, with clashes marked. | built (sample data), not in the first version |
-| F17 | Create, move and edit events. | not built, not in the first version |
-| F18 | Send entries to today's timeline, tomorrow, a picked day or anytime. | built |
-| F19 | Give an entry a duration while placing it. | not built |
-| F20 | Close the day: go through every open task once. | not built |
-| F21 | Key hints for the scope the cursor is in. | built |
-| F22 | Undo and redo for every change. | built |
-| F23 | Search across days. | not built |
-| F24 | Command palette. | not built |
-| F25 | Jump to a date. | not built |
-| F26 | A choice of mark sets. | not built |
-| F27 | Mouse and touch. | undecided |
-| F28 | Everything in a folder you choose, readable without the app. | not built |
-| F29 | Optional sync between devices, merging edits made offline. | not built |
-| F30 | A sync server you can host yourself in one step. | not built |
+### Day view
 
-## Open design notes
+- A day view with the anytime pane and the timeline pane, and a key to switch between them.
+- The date header and the week strip.
+- The current time on the ruler.
+- Resolution from 1 h to 5 min. Changing it keeps the cursor's place on screen.
+- Move the cursor between blocks in block mode.
+- Split a block or join it with the next, without changing the rest of the day.
+- Select a block range.
+- The status line: the mode, what the cursor is on, and the resolution switch.
+- A layout that adapts from desktop to phone width.
 
-- Today's date shows as a static header at the top of the anytime pane: day number and weekday in the serif, month, year and week small in the mono. Not editable, outside the document. Custom H1s in the document stay.
-- The week strip uses the full width of the header row.
-- The resolution switch sits next to the timeline, not in the header.
+### Moving through time
+
+- Step to the previous or next day.
+- Jump to today, with the cursor at the current time.
+- Jump to a date.
+- Pick a day on the week strip.
+- A week view.
+- A month view.
+- A year view, for planning further ahead, such as a vacation.
+
+### Writing
+
+- Edit a block's entries as in an ordinary text editor, or with vim once it is turned on in the settings.
+- Types: task, note, idea, plain.
+- Headings at level 1 to 3.
+- Task states: open, started, done, migrated, scheduled, dropped.
+- Change an entry's type and state with a key, anywhere inside a block.
+- Markdown shortcuts while typing, as listed under Entries.
+- Nest entries under each other.
+- Marks set apart from the text. A mark's characters never show in the editor.
+- Cut, copy and paste entries between blocks.
+
+### Notes and journal
+
+- Notes linked to a time block or a calendar event.
+- A notes view for lists that belong to no day.
+- A journal. Where it lives is open: a pane in the day view, a view of its own, or part of the notes view.
+- Links between entries, days and lists.
+- A way to organize lists. Folders feel the most natural; tags, or a way of organizing, linking and finding that no other app has, are open.
+
+### Agents
+
+- An agent reads the data folder through a CLI or an MCP server: days, entries, open tasks, search.
+- Later: an agent changes days too, such as adding a task or sending one to tomorrow, by the same rules as the app.
+
+### Time blocks
+
+- Create a time block, or make one from a block range.
+- Rename, move, stretch and remove time blocks. Growing one pushes the next.
+
+### Sending
+
+- Send an entry to today's timeline, tomorrow, a picked day or anytime. Tomorrow migrates a task, a picked day schedules it.
+- Place the entry in place mode, and give it a duration while placing it.
+- Close the day: go through every open task once, and mark it done, migrate, schedule or drop it.
+
+### Controls
+
+- Search entries across days and lists.
+- Key hints for the scope the cursor is in.
+- A command palette.
+- Undo and redo for every change.
+- Everything works with the keyboard alone, and everything works with the mouse.
+
+### Calendars
+
+- Connect calendars in the settings, and choose which ones to show.
+- Calendar events in the plan, with clashes marked.
+- Write time blocks as events into a calendar you pick. One direction: changing the event never changes the block.
+- Create, move and edit calendar events.
+
+### Data and sync
+
+- Everything in a folder you choose, readable without the app.
+- Edits made outside the app, in another editor or by a sync tool, show up right away.
+- Import the days written in the prototype.
+- Optional sync between devices, merging edits made offline.
+- A sync server you can host yourself in one step.
+
+### Mobile
+
+- Capture an entry into today's anytime block in a few taps.
+- Today's panes as tiles, with touch for everything they show.
+- Read back past days.
+
+### Look
+
+- Switch between colour themes.
+- A choice of mark sets.
 
 ## Keys
 
-The full keymap is data in [`keymap.json`](./keymap.json): contexts (global › day › anytime / timeline › text / plan › block), modes, commands with labels for the key hints, bindings and prefix names. The app, the key hints and any keys page read this one file.
+The prototype's Keys page holds the full keymap: https://claude.ai/artifact/5hSyFeaG2F7xsZSVw34CSP. Its names follow the prototype, so the glossary's terms win where they differ.
 
 ## Look
 
 - **Fonts:** Instrument Serif for headings and the date header, TX-02 Condensed (400, 700) for everything else.
-- **Mood:** calm, single column, ink on paper. No decoration that carries no information.
+- **Mood:** calm, ink on paper. No decoration that carries no information.
 - **Themes:** nichi supports several colour themes. It ships with one, the current ink-on-paper look in light and dark, and every colour on screen comes from the active theme. Adding a theme never touches a component.

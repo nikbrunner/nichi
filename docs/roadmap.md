@@ -24,6 +24,8 @@ The smallest version Nik uses every day.
 - Anytime pane and timeline at a fixed resolution.
 - Block mode, and the block editor (CodeMirror with vim) with marks and markdown typing.
 - Step between days, jump to now.
+- A layout that adapts down to phone width.
+- Import the days written in the prototype.
 
 **Exit:** Nik journals in nichi daily instead of the prototype.
 
@@ -33,7 +35,7 @@ Everything the prototype does, minus calendar events.
 
 - Time blocks: create, rename, move, stretch, remove, pushing the next.
 - Resolution 1 h to 5 min, split and join blocks, block ranges.
-- Scheduling (`S` prefix), place mode, day picker, migrated and scheduled states.
+- Sending entries (`S` prefix), place mode, day picker, migrated and scheduled states.
 - Key hints, undo and redo.
 - The open design notes in [`product.md`](./product.md): static date header, full-width week strip, resolution switch by the timeline.
 

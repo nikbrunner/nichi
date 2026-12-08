@@ -9,6 +9,10 @@
         "packages/*",
         "apps/*"
     ],
+    "scripts": {
+        "dev": "npm run dev -w @nichi/app",
+        "build": "npm run build -w @nichi/app"
+    },
     "devDependencies": {
         "typescript": "^7.0.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",

@@ -6,7 +6,7 @@ The design was explored in a web prototype: https://claude.ai/artifact/5hSyFeaG2
 
 ## Goal
 
-nichi is a personal tool, opinionated and built for one person: Nik. It is where he plans and writes his days: at the desk, and on the phone to capture and read back. It works when he uses it every day on both.
+nichi is a personal tool, opinionated and built for one person: Nik ([ADR 1](adr/0001-single-user-scope.md)). It is where he plans and writes his days: at the desk, and on the phone to capture and read back. It works when he uses it every day on both.
 
 Where a choice comes up, nichi makes it instead of offering a setting. The settings page holds the calendars and the few toggles Nik uses.
 

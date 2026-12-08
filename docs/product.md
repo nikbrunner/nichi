@@ -61,7 +61,7 @@ Every term in this document has one meaning, defined in [`GLOSSARY.md`](../GLOSS
 
 ## Features
 
-What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which order they get built. Each feature links its GitHub issue once it has one.
+What nichi does, grouped by area. The [milestones on GitHub](https://github.com/nikbrunner/nichi/milestones) say in which order they get built.
 
 ### Day view
 

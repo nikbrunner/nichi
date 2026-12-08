@@ -43,4 +43,4 @@ hosts.
 - The sync server ships with a recipe for hosting it, Docker on a VPS. The author's own server runs
   on the same recipe.
 - nichi never runs as a hosted service.
-- Enforced by: review of every PRD and roadmap change against this record.
+- Enforced by: review of every PRD change and every new milestone against this record.

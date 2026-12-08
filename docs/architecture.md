@@ -57,7 +57,7 @@ apps/nichi/
   src-tauri/     thin shell: folder picker, fs scope, watching, window, menu
 apps/cli/        from the agents stage: the CLI, with a DocStorage over node:fs
 apps/server/     from the sync stage: the sync server
-docs/            product.md, architecture.md, roadmap.md, adr/
+docs/            product.md, architecture.md, adr/, research/
 ```
 
 Rules:
@@ -159,9 +159,9 @@ The server runs as a Docker container on a VPS, set up from a documented recipe.
 
 Mobile gets its own views (capture, today, read back) on the shared model and components. The vim layer is desktop only.
 
-## Roadmap
+## Plan
 
-The stages live in [`roadmap.md`](./roadmap.md).
+The stages are [milestones on GitHub](https://github.com/nikbrunner/nichi/milestones), and the work and the open decisions are their issues. An open decision carries the `decision` label.
 
 ## Calendars
 
@@ -200,12 +200,3 @@ Notes linked to events stay in nichi's files, keyed by the event's id, so the ca
 ## UX research
 
 Layout questions (notes on overlapping ranges, the mobile views) can use the Mobbin MCP in Claude Code to look at how other calendar and journal apps solve them.
-
-## Open decisions
-
-- Layout of notes on overlapping ranges: leaning toward dynamic columns, decided through use.
-- How notes tied to a time block or a calendar event appear in the file.
-- Where a day's splits are saved, since they belong to the view at one resolution.
-- Where nichi keeps the Graph event mapping: the day file or a per-device store.
-- Sync model: files with merge, or CRDT.
-- The token set: which tokens nichi's interface needs, and their names.

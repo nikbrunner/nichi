@@ -139,7 +139,7 @@ Two ways to build it, decided when the phase starts:
 - **Files stay the source of truth.** The server stores day files. Clients merge per block and per entry with a three-way merge on the ids. Simple to self-host and easy to inspect, but merge rules are hand-written.
 - **CRDT per day** (Automerge or Yjs). The CRDT document is the source of truth and the markdown file is written out from it. Merging offline edits is solved, but there are two representations to keep in step.
 
-The server is the same software whether self-hosted or run as a service. It runs as a Docker container on a VPS (Hetzner).
+The server runs as a Docker container on Nik's VPS (Hetzner).
 
 ## Platforms
 
@@ -179,11 +179,11 @@ nichi is self-contained: its calendar code never calls an outside tool such as `
 
 ### Google
 
-Google Calendar fits the same layer, over its REST API or CalDAV, both with OAuth. Nik uses no Google calendar, so it waits until someone needs it.
+Google Calendar fits the same layer, over its REST API or CalDAV, both with OAuth. Nik uses no Google calendar, so nichi has no Google connection.
 
 ### Time blocks as events
 
-- A setting: nichi writes time blocks as events into a calendar the user picks.
+- A setting: nichi writes time blocks as events into a calendar Nik picks.
 - One direction. Moving or deleting the event in the calendar never changes the block.
 - nichi marks the events it writes and skips them when it reads, so a time block never shows up a second time as a calendar event. In CalDAV the event's UID comes from the time block id, which is both the mark and the link. Graph assigns its own ids, so nichi keeps the mapping and marks events with an extended property.
 

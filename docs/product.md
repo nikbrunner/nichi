@@ -6,14 +6,16 @@ The design was explored in a web prototype: https://claude.ai/artifact/5hSyFeaG2
 
 ## Goal
 
-nichi is where you plan and write your days: at the desk, and on the phone to capture and read back. It works when you use it every day on both.
+nichi is a personal tool, opinionated and built for one person: Nik. It is where he plans and writes his days: at the desk, and on the phone to capture and read back. It works when he uses it every day on both.
+
+Where a choice comes up, nichi makes it instead of offering a setting. The settings page holds the calendars and the few toggles Nik uses.
 
 ## Non-goals
 
 - A second brain or knowledge base, as Obsidian is. nichi is a calendar and journal, and its notes and links serve the days.
 - Planning for a team. nichi plans one person's time.
 - Sharing days or notes with other people.
-- A hosted service. Sync runs on a server you host yourself. A service for other people is stage 8 at the earliest.
+- Software for other people, or a hosted service. Sync runs on Nik's own server.
 - The vim layer on mobile.
 
 ## Principles
@@ -41,7 +43,7 @@ Every term in this document has one meaning, defined in [`GLOSSARY.md`](../GLOSS
 - **Task states:** open, started, done, migrated, scheduled, dropped.
 - **Typing:** `- ` or `* ` makes a note, `x ` or `- [ ] ` a task, `! ` an idea, `#` to `###` a heading. `Tab` nests. A list continues on a new line. `Backspace` right after a mark makes the line plain.
 - **Marks** sit in their own column beside the text. A mark's characters never show in the editor.
-- **Default mark set:** squares, crossed for done. Same colour for every state.
+- **Mark set:** squares, crossed for done. Same colour for every state.
 
 ## Layout
 
@@ -85,7 +87,7 @@ What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which ord
 
 ### Writing
 
-- Edit a block's entries as in an ordinary text editor, or with vim once it is turned on in the settings.
+- Edit a block's entries with vim. In insert mode, typing works as in an ordinary text editor.
 - Types: task, note, idea, plain.
 - Headings at level 1 to 3.
 - Task states: open, started, done, migrated, scheduled, dropped.
@@ -125,7 +127,7 @@ What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which ord
 - Key hints for the scope the cursor is in.
 - A command palette.
 - Undo and redo for every change.
-- Everything works with the keyboard alone, and everything works with the mouse.
+- Everything works with the keyboard alone. The mouse does what it does in any desktop app: click to select or place the cursor, drag, scroll, and pick from menus.
 
 ### Calendars
 
@@ -151,7 +153,6 @@ What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which ord
 ### Look
 
 - Switch between colour themes.
-- A choice of mark sets.
 
 ## Keys
 

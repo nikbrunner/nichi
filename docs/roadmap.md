@@ -78,7 +78,3 @@ The calendar route is in [`architecture.md`](./architecture.md#calendars).
 ## 7 · Native iOS
 
 - Tauri iOS build of the same app, once the PWA hits a real limit.
-
-## 8 · Hosted sync service
-
-Lowest priority, maybe never. The same server as stage 4, run for other people. Brings accounts, backups, GDPR and the responsibility of holding people's journals.

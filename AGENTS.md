@@ -25,6 +25,11 @@ A keyboard-first calendar and journal: a Tauri 2 app with a React 19 webview ove
 
 Vite+, Tauri 2, TypeScript 7 and TanStack change faster than training data. Check their current docs or the installed CLI's `--help` before using an API from memory.
 
+## Commits
+
+- The subject is a lowercase imperative under 70 characters, with no type prefix, and ends with the GitHub issue it belongs to: `add the nichi app: React 19 in a Tauri 2 window (#1)`. GitHub links the issue in every commit list.
+- The commit that finishes an issue carries `Closes #1` in its body, which closes the issue when the PR merges.
+
 ## Done
 
 Work is done when `npm run verify:full` passes. The pre-push hook runs the same check.

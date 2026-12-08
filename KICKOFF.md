@@ -26,14 +26,15 @@ The PRD and the glossary are done. These decisions shape everything after them:
 - A view holds panes, a pane holds blocks, and a block holds entries. A block is a place the cursor takes as a whole in block mode. `Esc` stops at block mode; switching panes has its own key.
 - The timeline pane has three parts: the ruler, the plan (time blocks and calendar events) and the log (entries along the hours). The anytime pane holds one block.
 - Send is the action that gives an entry a new home. Sending a task to tomorrow migrates it, sending it to a picked day schedules it, and both leave the original marked. A move within the same day leaves no trace.
-- nichi is a personal, opinionated tool for Nik. It makes a choice instead of offering a setting, and the settings page holds the calendars and a few toggles.
-- Everything works with the keyboard alone. The mouse does what it does in any desktop app: select, drag, scroll, pick from menus. Vim is always on.
-- One mark set, the squares. Colour themes stay, on theme tokens, so Black Atom themes can plug in later.
+- nichi is an open-source product built around my own problem: opinionated, modal and keyboard-first. Every choice is a config value with my default. Sync runs on a server each user hosts from a recipe; there is no hosted service (ADR 1).
+- Everything works with the keyboard alone. The mouse does what it does in any desktop app: select, drag, scroll, pick from menus. Vim is on by default inside the editor; turning it off later changes only text editing, never the app's modes or bindings.
+- Colour themes on theme tokens, so Black Atom themes can plug in. A choice of mark sets, squares by default.
+- The stack (ADR 2), where state lives (ADR 3) and the workspace layout (ADR 4) are settled in `docs/adr/`.
 - Agents read the data folder through a CLI or an MCP server. Writing comes later.
 - The current favourite layout treats panes as tiles: side by side on the desktop, one at a time on the phone, swiping between panes and scrolling between days.
 - nichi is a calendar and journal, not a second brain.
 
-Open, and decided later: where the journal lives, how lists get organized, and how notes on overlapping ranges are laid out.
+Open, and decided later: where the journal lives, how lists get organized, how the editor works with vim off, and how notes on overlapping ranges are laid out.
 
 ## Next: discuss, don't build
 

@@ -6,16 +6,16 @@ The design was explored in a web prototype: https://claude.ai/artifact/5hSyFeaG2
 
 ## Goal
 
-nichi is a personal tool, opinionated and built for one person: Nik ([ADR 1](adr/0001-single-user-scope.md)). It is where he plans and writes his days: at the desk, and on the phone to capture and read back. It works when he uses it every day on both.
+nichi is where you plan and write your days: at the desk, and on the phone to capture and read back. It works when you use it every day on both.
 
-Where a choice comes up, nichi makes it instead of offering a setting. The settings page holds the calendars and the few toggles Nik uses.
+nichi is an open-source product, built around its author's own problem, and opinionated: a modal, keyboard-first app. Sync runs on a server you host yourself ([ADR 1](adr/0001-product-scope.md)).
 
 ## Non-goals
 
 - A second brain or knowledge base, as Obsidian is. nichi is a calendar and journal, and its notes and links serve the days.
 - Planning for a team. nichi plans one person's time.
 - Sharing days or notes with other people.
-- Software for other people, or a hosted service. Sync runs on Nik's own server.
+- A hosted service. Sync runs on a server you host yourself, set up from a recipe.
 - The vim layer on mobile.
 
 ## Principles
@@ -43,7 +43,7 @@ Every term in this document has one meaning, defined in [`GLOSSARY.md`](../GLOSS
 - **Task states:** open, started, done, migrated, scheduled, dropped.
 - **Typing:** `- ` or `* ` makes a note, `x ` or `- [ ] ` a task, `! ` an idea, `#` to `###` a heading. `Tab` nests. A list continues on a new line. `Backspace` right after a mark makes the line plain.
 - **Marks** sit in their own column beside the text. A mark's characters never show in the editor.
-- **Mark set:** squares, crossed for done. Same colour for every state.
+- **Default mark set:** squares, crossed for done. Same colour for every state.
 
 ## Layout
 
@@ -87,7 +87,7 @@ What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which ord
 
 ### Writing
 
-- Edit a block's entries with vim. In insert mode, typing works as in an ordinary text editor.
+- Edit a block's entries with vim, on by default. Later, a setting turns vim off inside the editor; the app's modes and bindings stay the same.
 - Types: task, note, idea, plain.
 - Headings at level 1 to 3.
 - Task states: open, started, done, migrated, scheduled, dropped.
@@ -142,7 +142,7 @@ What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which ord
 - Edits made outside the app, in another editor or by a sync tool, show up right away.
 - Import the days written in the prototype.
 - Optional sync between devices, merging edits made offline.
-- A sync server you can host yourself in one step.
+- A sync server you can host yourself, from a documented recipe.
 
 ### Mobile
 
@@ -153,6 +153,7 @@ What nichi does, grouped by area. [`roadmap.md`](./roadmap.md) says in which ord
 ### Look
 
 - Switch between colour themes.
+- A choice of mark sets.
 
 ## Keys
 

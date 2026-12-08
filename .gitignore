@@ -2,3 +2,4 @@
 node_modules/
 dist/
 handoffs/
+.vite-hooks/_/

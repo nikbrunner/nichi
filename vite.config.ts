@@ -38,4 +38,5 @@ export default defineConfig({
             ],
         },
     },
+    staged: () => ["npm run --silent verify:format", "npm run --silent verify:lint"],
 });

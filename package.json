@@ -12,6 +12,8 @@
     "scripts": {
         "dev": "npm run dev -w @nichi/app",
         "build": "npm run build -w @nichi/app",
+        "prepare": "vp config --no-agent",
+        "git:config": "git config pull.rebase true && git config merge.ff only",
         "format": "vp fmt",
         "lint": "vp lint --fix",
         "verify:format": "vp fmt --check",

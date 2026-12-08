@@ -13,44 +13,44 @@ sliders are out of scope.
 
 Citations use `file:line` with these short names; all files sit in `reference/artifact/assets/`.
 
-| Short          | File                       | What it holds                                                                                                                                                                                       |
-| -------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `routes`       | `routes-CZD6ay57.js`       | Lines 1–22013: CodeMirror 6 and `@replit/codemirror-vim` (library). Lines 22014–25080: the prototype (storage, editor, components, key dispatch, view `Gh`).                                        |
-| `entry`        | `entry-line-TwIKJXYH.js`   | Model functions (blocks, lines, bands, marks, cycles), `BlockRow`, `BlockRule`, `EntryLine`, mark glyph anchor.                                                                                     |
-| `keymap`       | `keymap-BgHW_K4A.js`       | The keymap as data: contexts, modes, commands, bindings, prefixes. The hint overlay renders from it; the dispatcher in `routes` is hand-written and diverges in places (§20, §21).                 |
-| `glyphs`       | `glyphs-CT9FXvOk.js`       | The mark glyph set in use (set "P2", see `marks-CLOMGRLu.js:415`).                                                                                                                                  |
-| `index`        | `index-CUSOIkli.js`        | React, zod, router, app shell header and the theme hook (19057–19129).                                                                                                                              |
-| CSS            | `index-DejZAxPj.css`, `entry-line-l8lUcyNl.css`, `routes-B_5Rdyda.css` | Tokens, block row, ruler, entry line, day layout, header, overlays. `marks-B-DPbgZe.css` and `rich-text-*.css` style only reference pages.                 |
+| Short    | File                                                                   | What it holds                                                                                                                                                                      |
+| -------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `routes` | `routes-CZD6ay57.js`                                                   | Lines 1–22013: CodeMirror 6 and `@replit/codemirror-vim` (library). Lines 22014–25080: the prototype (storage, editor, components, key dispatch, view `Gh`).                       |
+| `entry`  | `entry-line-TwIKJXYH.js`                                               | Model functions (blocks, lines, bands, marks, cycles), `BlockRow`, `BlockRule`, `EntryLine`, mark glyph anchor.                                                                    |
+| `keymap` | `keymap-BgHW_K4A.js`                                                   | The keymap as data: contexts, modes, commands, bindings, prefixes. The hint overlay renders from it; the dispatcher in `routes` is hand-written and diverges in places (§20, §21). |
+| `glyphs` | `glyphs-CT9FXvOk.js`                                                   | The mark glyph set in use (set "P2", see `marks-CLOMGRLu.js:415`).                                                                                                                 |
+| `index`  | `index-CUSOIkli.js`                                                    | React, zod, router, app shell header and the theme hook (19057–19129).                                                                                                             |
+| CSS      | `index-DejZAxPj.css`, `entry-line-l8lUcyNl.css`, `routes-B_5Rdyda.css` | Tokens, block row, ruler, entry line, day layout, header, overlays. `marks-B-DPbgZe.css` and `rich-text-*.css` style only reference pages.                                         |
 
 Minified names in `routes` that point at `entry` exports (import table `routes:18–72`):
 
-| routes alias | entry fn (line)          | Meaning                                       |
-| ------------ | ------------------------ | --------------------------------------------- |
-| `xe`         | `s` (63)                 | `RES = [60, 30, 15, 5]`                       |
-| `Se`         | `D` blocksOf (246)       | blocks of a date                              |
-| `A`          | `O` blockAt (256)        | block at index, falls back to block 0         |
-| `Te`         | `A` blockIndexOf (271)   | index of the block holding minute t           |
-| `j`          | `k` linesIn (268)        | sorted lines of one block                     |
-| `_`          | `j` setBlockText (279)   | replace a block's lines from editor text      |
-| `S` / `be`   | `P` split (316) / `F` join (332) | change cuts                           |
-| `ce`         | `N` setRes (312)         | step resolution                               |
-| `x`          | `T` ownCuts (230)        | the day's cuts if valid at the current res    |
-| `ge` / `T`   | `I` bandsOf (339) / `J` timeBlocks (433) | all bands / non-calendar bands |
-| `Ee`         | `Y` timeBlockAt (436)    | first time block overlapping a block          |
-| `oe` / `ve`  | `K` eventsIn (423) / `q` clashes (428) | calendar events                 |
-| `y`          | `ue` isFree (441)        | no time block overlaps [start,end)            |
-| `C`          | `de` setSpan (444)       | move/resize a time block, pushing neighbours  |
-| `Ae` / `k` / `D` | `R` addBand / `z` updateBand / `B` removeBand | band CRUD                 |
-| `re`         | `_e` moveLines (492)     | scheduling move, with migration               |
-| `ee` / `w`   | `W` markOf (401) / `G` partsOf (414) | parse a line's mark               |
-| `je` / `Pe` / `de` | `me` cycleState / `he` cycleType / `ge` toggleDropped (474–491) | entry cycles |
-| `fe` / `ue`  | `ve` continueMark (506) / `xe` typedPrefix (522) | editor helpers        |
-| `ie`         | `Ce` upgradeDay (542)    | v1 → v2 day upgrade                           |
-| `v` / `h`    | `we` daysOf (553) / `Te` withDays (571) | DB split and merge              |
-| `Fe` / `Me`  | `re` seed (171) / `S` empty (167) | sample data / empty journal          |
-| `_e` / `ae` / `le` | `f` clock / `p` resLabel / `m` spanLabel (70–80) | formatting   |
-| `se` / `me` / `Ne` / `ne` / `O` | shiftDate / dateKey / dateParts / isoWeek / daysAround | dates |
-| `tp`         | (routes:21702)           | the vim API object (`Vim`)                    |
+| routes alias                    | entry fn (line)                                                 | Meaning                                      |
+| ------------------------------- | --------------------------------------------------------------- | -------------------------------------------- |
+| `xe`                            | `s` (63)                                                        | `RES = [60, 30, 15, 5]`                      |
+| `Se`                            | `D` blocksOf (246)                                              | blocks of a date                             |
+| `A`                             | `O` blockAt (256)                                               | block at index, falls back to block 0        |
+| `Te`                            | `A` blockIndexOf (271)                                          | index of the block holding minute t          |
+| `j`                             | `k` linesIn (268)                                               | sorted lines of one block                    |
+| `_`                             | `j` setBlockText (279)                                          | replace a block's lines from editor text     |
+| `S` / `be`                      | `P` split (316) / `F` join (332)                                | change cuts                                  |
+| `ce`                            | `N` setRes (312)                                                | step resolution                              |
+| `x`                             | `T` ownCuts (230)                                               | the day's cuts if valid at the current res   |
+| `ge` / `T`                      | `I` bandsOf (339) / `J` timeBlocks (433)                        | all bands / non-calendar bands               |
+| `Ee`                            | `Y` timeBlockAt (436)                                           | first time block overlapping a block         |
+| `oe` / `ve`                     | `K` eventsIn (423) / `q` clashes (428)                          | calendar events                              |
+| `y`                             | `ue` isFree (441)                                               | no time block overlaps [start,end)           |
+| `C`                             | `de` setSpan (444)                                              | move/resize a time block, pushing neighbours |
+| `Ae` / `k` / `D`                | `R` addBand / `z` updateBand / `B` removeBand                   | band CRUD                                    |
+| `re`                            | `_e` moveLines (492)                                            | scheduling move, with migration              |
+| `ee` / `w`                      | `W` markOf (401) / `G` partsOf (414)                            | parse a line's mark                          |
+| `je` / `Pe` / `de`              | `me` cycleState / `he` cycleType / `ge` toggleDropped (474–491) | entry cycles                                 |
+| `fe` / `ue`                     | `ve` continueMark (506) / `xe` typedPrefix (522)                | editor helpers                               |
+| `ie`                            | `Ce` upgradeDay (542)                                           | v1 → v2 day upgrade                          |
+| `v` / `h`                       | `we` daysOf (553) / `Te` withDays (571)                         | DB split and merge                           |
+| `Fe` / `Me`                     | `re` seed (171) / `S` empty (167)                               | sample data / empty journal                  |
+| `_e` / `ae` / `le`              | `f` clock / `p` resLabel / `m` spanLabel (70–80)                | formatting                                   |
+| `se` / `me` / `Ne` / `ne` / `O` | shiftDate / dateKey / dateParts / isoWeek / daysAround          | dates                                        |
+| `tp`                            | (routes:21702)                                                  | the vim API object (`Vim`)                   |
 
 ## 1. Data model
 
@@ -61,9 +61,9 @@ Minified names in `routes` that point at `entry` exports (import table `routes:1
   raw line including its mark prefix (§9). `seq` orders lines with the same `t`.
 - **Band** `{ id, date, start, end, title, cal, calendar?, place? }` (`routes:22017`). `id` is
   `"b" + n`. `start`/`end` are minutes, `end` exclusive, `end ≤ 1440`.
-  - `cal: false` is a **time block**: user-created, editable (§7).
-  - `cal: true` is a **calendar event**: read-only; only seed data creates them. `calendar` names
-    the calendar (`Personal`, `Work`), `place` is free text.
+    - `cal: false` is a **time block**: user-created, editable (§7).
+    - `cal: true` is a **calendar event**: read-only; only seed data creates them. `calendar` names
+      the calendar (`Personal`, `Work`), `place` is free text.
 
 ### 1.2 Journal (in memory and in localStorage), schema `gp` (`routes:22035`)
 
@@ -169,24 +169,24 @@ falling back to today. Date changes navigate to `/?date=…` (`routes:24570`).
 
 All on today's date, in this order (ids `l1…`, `b…` follow insertion order):
 
-| t / band           | Text or band                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------- |
-| anytime            | `[ ] Dotnotes: pick a main view`                                                               |
-| anytime            | `[ ] clean up the agents repo`                                                                 |
-| anytime            | `[/] Dotnotes: timeline prototype`                                                             |
-| anytime            | `[x] cancel Ivy`                                                                               |
-| anytime            | `[>] lager #25 Open with`                                                                      |
-| event 570–615      | `Call with the landlord`, calendar `Personal`, place `Phone`                                   |
-| event 600–630      | `Team sync`, calendar `Work`, no place                                                         |
-| 570                | `[ ] ask about the service charge statement for 2025`                                          |
-| time block 630–720 | `Timeline prototype`                                                                           |
-| 652                | `- Hobonichi Planner: A6, 4 mm grid, only a 12:00 mark on the page`                           |
-| 680                | `blocks are the unit, not lines`                                                               |
+| t / band           | Text or band                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| anytime            | `[ ] Dotnotes: pick a main view`                                                                                    |
+| anytime            | `[ ] clean up the agents repo`                                                                                      |
+| anytime            | `[/] Dotnotes: timeline prototype`                                                                                  |
+| anytime            | `[x] cancel Ivy`                                                                                                    |
+| anytime            | `[>] lager #25 Open with`                                                                                           |
+| event 570–615      | `Call with the landlord`, calendar `Personal`, place `Phone`                                                        |
+| event 600–630      | `Team sync`, calendar `Work`, no place                                                                              |
+| 570                | `[ ] ask about the service charge statement for 2025`                                                               |
+| time block 630–720 | `Timeline prototype`                                                                                                |
+| 652                | `- Hobonichi Planner: A6, 4 mm grid, only a 12:00 mark on the page`                                                 |
+| 680                | `blocks are the unit, not lines`                                                                                    |
 | 837                | `I write too little myself, and that is the problem. It does not stay in my head when I am not the one writing it.` |
-| time block 840–900 | `Notes: think it through`                                                                      |
-| time block 900–960 | `Admin`                                                                                        |
-| event 900–945      | `Bike service pick-up`, calendar `Personal`, place `Radhaus, Hauptstraße 12`                   |
-| 980                | `! mobile is its own medium, not a smaller desktop`                                            |
+| time block 840–900 | `Notes: think it through`                                                                                           |
+| time block 900–960 | `Admin`                                                                                                             |
+| event 900–945      | `Bike service pick-up`, calendar `Personal`, place `Radhaus, Hauptstraße 12`                                        |
+| 980                | `! mobile is its own medium, not a smaller desktop`                                                                 |
 
 Calendar hues: `CALENDARS = { Personal: 50, Work: 250 }`, any other calendar 160 (`entry:170`,
 `routes:24892`).
@@ -202,45 +202,45 @@ The prototype checks `window.claude` (the artifact host). The port has one local
   or missing → `seed(today)` (`routes:22063`). Save the whole journal there **300 ms** after the last
   journal change (debounced, `routes:23293`). The header shows RESET.
 - **DB** (host present): start from `empty()`; read collection `days` once, then subscribe.
-  - Every doc goes through `hp` validation and `upgradeDay`; a doc that fails → message `a saved
-    day could not be read: <id>` (`routes:22098`). Docs are compared by key-sorted JSON to skip
-    echoes (`routes:22075`).
-  - First load: merge via `withDays`, set `k` to the block holding now on the shown date, clear
-    `msg`, reveal (`routes:24450`).
-  - Later snapshots merge **only while `mode === "block"`**; in any other mode they are dropped
-    (`routes:24447`).
-  - Save (debounced 300 ms): split by `daysOf`; write each changed day; a day known before but now
-    absent is written as an empty doc. Writes per doc are serialized (`routes:22113`).
-  - Status: `· NOT SAVED` is appended to the location text while loading or unsaved
-    (`routes:24991`). Messages: after 10 s without a connection `can't reach your journal yet;
-    nothing is saved`; subscription error `journal: <code>; changes may not be saved`; failed
-    connect `journal: <code>; nothing is saved` (`routes:23256–23282`).
-  - Host without a database → sample mode: loads `dotnotes-blocks-v2` (or the seed), keeps the
-    current resolution (`routes:24455`).
+    - Every doc goes through `hp` validation and `upgradeDay`; a doc that fails → message `a saved
+      day could not be read: <id>` (`routes:22098`). Docs are compared by key-sorted JSON to skip
+      echoes (`routes:22075`).
+    - First load: merge via `withDays`, set `k` to the block holding now on the shown date, clear
+      `msg`, reveal (`routes:24450`).
+    - Later snapshots merge **only while `mode === "block"`**; in any other mode they are dropped
+      (`routes:24447`).
+    - Save (debounced 300 ms): split by `daysOf`; write each changed day; a day known before but now
+      absent is written as an empty doc. Writes per doc are serialized (`routes:22113`).
+    - Status: `· NOT SAVED` is appended to the location text while loading or unsaved
+      (`routes:24991`). Messages: after 10 s without a connection `can't reach your journal yet;
+      nothing is saved`; subscription error `journal: <code>; changes may not be saved`; failed
+      connect `journal: <code>; nothing is saved` (`routes:23256–23282`).
+    - Host without a database → sample mode: loads `dotnotes-blocks-v2` (or the seed), keeps the
+      current resolution (`routes:24455`).
 
 ### 2.2 Other keys
 
-| localStorage key      | Value                          | Where                         |
-| --------------------- | ------------------------------ | ----------------------------- |
-| `dotnotes-blocks-v2`  | journal JSON (§1.2)            | `routes:22044`                |
-| `nichi-zoom`          | resolution, one of `RES`       | `routes:22045`; written on every change of `journal.res` (`routes:24644`); at load it **overrides** the saved `journal.res` (`routes:24427`), default 60 |
-| `dotnotes-scheme`     | `"light"` / `"dark"` or absent | `index:19102`, §18            |
-| `nichi-tweaks`        | size sliders                   | out of scope                  |
+| localStorage key     | Value                          | Where                                                                                                                                                    |
+| -------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dotnotes-blocks-v2` | journal JSON (§1.2)            | `routes:22044`                                                                                                                                           |
+| `nichi-zoom`         | resolution, one of `RES`       | `routes:22045`; written on every change of `journal.res` (`routes:24644`); at load it **overrides** the saved `journal.res` (`routes:24427`), default 60 |
+| `dotnotes-scheme`    | `"light"` / `"dark"` or absent | `index:19102`, §18                                                                                                                                       |
+| `nichi-tweaks`       | size sliders                   | out of scope                                                                                                                                             |
 
 ### 2.3 Import: v1 → v2 upgrade (`entry:542`)
 
 A day doc with `v !== 2` has its line prefixes rewritten once, first match wins:
 
-| v1 prefix | v2 mark |
-| --------- | ------- |
-| `-- `     | `- ` (note) |
+| v1 prefix | v2 mark       |
+| --------- | ------------- |
+| `-- `     | `- ` (note)   |
 | `- `      | `[ ] ` (task) |
-| `/ `      | `[/] ` |
-| `x `      | `[x] ` |
-| `> `      | `[>] ` |
-| `< `      | `[<] ` |
-| `~ `      | `[-] ` |
-| `! `      | `! ` (idea) |
+| `/ `      | `[/] `        |
+| `x `      | `[x] `        |
+| `> `      | `[>] `        |
+| `< `      | `[<] `        |
+| `~ `      | `[-] `        |
+| `! `      | `! ` (idea)   |
 
 Only the start of the text is checked (no indent handling).
 
@@ -249,9 +249,9 @@ Only the start of the text is checked (no indent handling).
 - `RES = [60, 30, 15, 5]` minutes; home is 30 (`entry:63`, `entry:12`). Labels via `resLabel`:
   `1H`, `30M`, `15M`, `5M` (`entry:73`: `≥ 60 → n/60 + "H"`, else `n + "M"`).
 - `+` finer, `-` coarser, `=` home (30), or a click on the header buttons (any value).
-  - Limits: finer at 5 → `5 minutes is the finest`; coarser at 60 → `an hour is the widest`
-    (`routes:23582`).
-  - `=` at 30, or a header click on the current value: no-op, no undo entry (`routes:23588`).
+    - Limits: finer at 5 → `5 minutes is the finest`; coarser at 60 → `an hour is the widest`
+      (`routes:23582`).
+    - `=` at 30, or a header click on the current value: no-op, no undo entry (`routes:23588`).
 - Resolution lives in the journal, so a change is an **undo step** (`routes:23594`, `jm`). It also
   persists to `nichi-zoom`.
 - Cursor keeping on change (`Km`, `routes:23594`): the anchor is the cursor line's `{t, id}` in
@@ -318,13 +318,13 @@ Grid columns: **ruler 92 px · plan 132 px · sig 28 px · body 1fr**. Cells:
 
 Top border by the block's start (`entry:712`):
 
-| Start                          | Border top                              |
-| ------------------------------ | --------------------------------------- |
-| anytime                        | none                                    |
+| Start                                         | Border top                  |
+| --------------------------------------------- | --------------------------- |
+| anytime                                       | none                        |
 | `t > 0 && t % 360 == 0` (06:00, 12:00, 18:00) | 3 px double print ("guide") |
-| `t % 60 == 0` (other hours, incl. 00:00) | 1 px solid print 75 %          |
-| otherwise                      | 1 px dashed print 30 %                  |
-| first row of a container       | none                                    |
+| `t % 60 == 0` (other hours, incl. 00:00)      | 1 px solid print 75 %       |
+| otherwise                                     | 1 px dashed print 30 %      |
+| first row of a container                      | none                        |
 
 Default (overridden by the table) is 1 px `hair`.
 
@@ -365,13 +365,13 @@ Rows are **uniform flex rows, not proportional to duration** (CSS `._stack`, `._
 ### 5.5 Body content (`routes:24858`)
 
 - **Calendar events** overlapping the block (`eventsIn`, `entry:423`):
-  - Fill: 1 overlapping event → `calendar` fill, ≥ 2 → `clash` fill, using the first event's
-    calendar hue (§19.3).
-  - Heads: an `EventHead` for each overlapping event that **starts inside this block** (start ≥
-    block start), above the lines. Content: event glyph (§11) in the sig column, title (label font
-    13 px, weight 500, ink, ellipsis), `HH:MM–HH:MM · place` (12 px, tabular), a clash badge
-    `clashes with A, B` when other events overlap this one (`entry:428`), and the calendar name
-    right-aligned (12 px). Colour `tone` by hue (§19.3). Events are read-only.
+    - Fill: 1 overlapping event → `calendar` fill, ≥ 2 → `clash` fill, using the first event's
+      calendar hue (§19.3).
+    - Heads: an `EventHead` for each overlapping event that **starts inside this block** (start ≥
+      block start), above the lines. Content: event glyph (§11) in the sig column, title (label font
+      13 px, weight 500, ink, ellipsis), `HH:MM–HH:MM · place` (12 px, tabular), a clash badge
+      `clashes with A, B` when other events overlap this one (`entry:428`), and the calendar name
+      right-aligned (12 px). Colour `tone` by hue (§19.3). Events are read-only.
 - **Lines**: one `EntryLine` per line (§11), or the editor when this block is in text mode.
 - **Empty block**: anytime shows the hint `nothing for anytime yet` (`print-60`); a timed block
   shows one empty 28 px line.
@@ -381,14 +381,14 @@ Rows are **uniform flex rows, not proportional to duration** (CSS `._stack`, `._
 
 ### 5.6 Row states (CSS `._cursor`, `._planColumn`, …)
 
-| State                                  | Look                                                       |
-| -------------------------------------- | ---------------------------------------------------------- |
-| block cursor (block mode, text column) | body outline 2 px ink, offset −2 px                        |
+| State                                  | Look                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------- |
+| block cursor (block mode, text column) | body outline 2 px ink, offset −2 px                                       |
 | block cursor in the time block column  | plan cell gets an inset (4 px) 2 px ink frame, radius 3; body outline off |
-| text cursor (block open in the editor) | body inset 3 px ink bar on the left                        |
-| selected (inside a shown range)        | body tint ink 10 %; the cursor row's outline turns dashed  |
-| placing (place mode, first range row)  | body outline 2 px dashed ink, offset −2 px                 |
-| dimmed (text mode, every other row)    | opacity 0.38, 120 ms ease-out transition                   |
+| text cursor (block open in the editor) | body inset 3 px ink bar on the left                                       |
+| selected (inside a shown range)        | body tint ink 10 %; the cursor row's outline turns dashed                 |
+| placing (place mode, first range row)  | body outline 2 px dashed ink, offset −2 px                                |
+| dimmed (text mode, every other row)    | opacity 0.38, 120 ms ease-out transition                                  |
 
 ### 5.7 Positions of time-of-day inside rows
 
@@ -463,45 +463,45 @@ Every key first clears `msg` and `pending`.
 
 **Pending sequences** (second key):
 
-| First | Second → action                                                                 |
-| ----- | ------------------------------------------------------------------------------- |
-| `g`   | `g` → first block of the pane · `t` → now (§15.3) · other → nothing              |
-| `d`   | `d` → cut the block's lines · other → nothing                                    |
-| `y`   | `y` → yank the block's lines · other → nothing                                   |
-| `z`   | `t`/`z`/`b` → scroll row to top/centre/bottom (§5.9) · other → nothing           |
-| `S`   | `t`/`d`/`m`/`a` → schedule all lines of the block (§8) · other → nothing         |
+| First | Second → action                                                          |
+| ----- | ------------------------------------------------------------------------ |
+| `g`   | `g` → first block of the pane · `t` → now (§15.3) · other → nothing      |
+| `d`   | `d` → cut the block's lines · other → nothing                            |
+| `y`   | `y` → yank the block's lines · other → nothing                           |
+| `z`   | `t`/`z`/`b` → scroll row to top/centre/bottom (§5.9) · other → nothing   |
+| `S`   | `t`/`d`/`m`/`a` → schedule all lines of the block (§8) · other → nothing |
 
 **Column guards** (checked before the table below): in the time block column, `i I a A O p P y S`
 answer `line keys work in the text column: l`; in the text column, `> < ( ) r K` answer `time block
 keys work in the time block column: h`.
 
-| Key | Action |
-| --- | ------ |
-| `j` `↓` / `k` `↑` | next / previous block. Bounds: timeline `1…last`; past them `end of the day` / `top of the day`. |
-| `}` / `{` | next / previous **filled** block: has lines, or a band (time block or event) starting inside it (`routes:23524`). None → last / first block. |
-| `G` / `g g` | last / first block of the pane |
-| `Ctrl-d` / `Ctrl-u` | half page down / up (§5.9) |
-| `Tab` (`Shift+Tab`) | anytime ⇄ timeline (§6.6) |
-| `h` / `l` | time block column / text column |
-| `Enter` | open the editor (normal mode) at line 1, column 0; column → text |
-| `i` `I` | open the editor, insert at the start of the first line (vim `I`) |
-| `a` `A` | open the editor, insert at the end of the last line (vim `A`) |
-| `o` | text column: open the editor with a new line below the last (vim `o`; `i` if the block is empty). Time block column: new time block over this block (§7.2). |
-| `O` | open the editor with a new line above the first (vim `O`; `i` if empty) |
-| `d` | time block column: ask to remove the time block (§7.5). Text column: pending `d`. |
-| `p` / `P` | paste the register's lines after / before the block's lines (§9.5) |
-| `s` | split (§4) |
-| `J` | text column: join with next (§4). Time block column: move the time block down (§7.3). |
-| `K` | move the time block up |
-| `>` `<` `(` `)` | time block: end later / end earlier / start earlier / start later (§7.4) |
-| `r` | rename the time block (§7.6) |
-| `V` `v` | block-visual, anchored here (§6.9) |
-| `+` `-` `=` | finer / coarser / 30 min (§3) |
-| `H` / `L` | previous / next day (§15.2) |
-| `t` | to now (§15.3) |
-| `u` / `Ctrl-r` | undo / redo (§12) |
-| `?` | cycle key hints (§13) |
-| `Esc` | clear message, close hints |
+| Key                 | Action                                                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `j` `↓` / `k` `↑`   | next / previous block. Bounds: timeline `1…last`; past them `end of the day` / `top of the day`.                                                            |
+| `}` / `{`           | next / previous **filled** block: has lines, or a band (time block or event) starting inside it (`routes:23524`). None → last / first block.                |
+| `G` / `g g`         | last / first block of the pane                                                                                                                              |
+| `Ctrl-d` / `Ctrl-u` | half page down / up (§5.9)                                                                                                                                  |
+| `Tab` (`Shift+Tab`) | anytime ⇄ timeline (§6.6)                                                                                                                                   |
+| `h` / `l`           | time block column / text column                                                                                                                             |
+| `Enter`             | open the editor (normal mode) at line 1, column 0; column → text                                                                                            |
+| `i` `I`             | open the editor, insert at the start of the first line (vim `I`)                                                                                            |
+| `a` `A`             | open the editor, insert at the end of the last line (vim `A`)                                                                                               |
+| `o`                 | text column: open the editor with a new line below the last (vim `o`; `i` if the block is empty). Time block column: new time block over this block (§7.2). |
+| `O`                 | open the editor with a new line above the first (vim `O`; `i` if empty)                                                                                     |
+| `d`                 | time block column: ask to remove the time block (§7.5). Text column: pending `d`.                                                                           |
+| `p` / `P`           | paste the register's lines after / before the block's lines (§9.5)                                                                                          |
+| `s`                 | split (§4)                                                                                                                                                  |
+| `J`                 | text column: join with next (§4). Time block column: move the time block down (§7.3).                                                                       |
+| `K`                 | move the time block up                                                                                                                                      |
+| `>` `<` `(` `)`     | time block: end later / end earlier / start earlier / start later (§7.4)                                                                                    |
+| `r`                 | rename the time block (§7.6)                                                                                                                                |
+| `V` `v`             | block-visual, anchored here (§6.9)                                                                                                                          |
+| `+` `-` `=`         | finer / coarser / 30 min (§3)                                                                                                                               |
+| `H` / `L`           | previous / next day (§15.2)                                                                                                                                 |
+| `t`                 | to now (§15.3)                                                                                                                                              |
+| `u` / `Ctrl-r`      | undo / redo (§12)                                                                                                                                           |
+| `?`                 | cycle key hints (§13)                                                                                                                                       |
+| `Esc`               | clear message, close hints                                                                                                                                  |
 
 Moving with `j`/`k` keeps the column. Anything else is not handled.
 
@@ -510,16 +510,16 @@ Moving with `j`/`k` keeps the column. Anything else is not handled.
 The app intercepts a key only when the editor exists, vim is in normal mode, and vim is idle (no
 operator, motion, count, register or buffered keys, `routes:22546`). Otherwise vim gets it.
 
-| Key | Action |
-| --- | ------ |
-| `S` then `t`/`d`/`m`/`a` | schedule the **cursor line** (§8). `S Esc` cancels. A row without a line (empty block, blank edge rows) → `nothing to schedule here`. vim's own `S` is unreachable. |
-| `u` / `Ctrl-r` | vim's undo/redo while CodeMirror history has a step; when it is empty, app-level undo/redo (§12.2). |
-| `j` `↓` | not on the last row → vim. On the last row: next block, first line, **same column** (`wantCol`). Anytime → `anytime is one block; Tab goes to the timeline`; last block → `end of the day`. |
-| `k` `↑` | not on row 0 → vim. On row 0: previous block, **last** line, same column. Anytime → same message; block 1 → `top of the day`. |
-| `Ctrl-d` / `Ctrl-u` | timeline: open the half-page target block at line 1, column 0. Anytime: vim's own. |
-| `Esc` | to block mode on this block (reveal, focus timeline). Anytime: stays in normal mode, clears pending and message. |
-| `Tab` | anytime ⇄ timeline |
-| `+` `-` `=`, `H` `L` | as in block mode; the editor reopens on the same line (§3) or on the same-time block of the new day at line 1 (§15.2) |
+| Key                      | Action                                                                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `S` then `t`/`d`/`m`/`a` | schedule the **cursor line** (§8). `S Esc` cancels. A row without a line (empty block, blank edge rows) → `nothing to schedule here`. vim's own `S` is unreachable.                         |
+| `u` / `Ctrl-r`           | vim's undo/redo while CodeMirror history has a step; when it is empty, app-level undo/redo (§12.2).                                                                                         |
+| `j` `↓`                  | not on the last row → vim. On the last row: next block, first line, **same column** (`wantCol`). Anytime → `anytime is one block; Tab goes to the timeline`; last block → `end of the day`. |
+| `k` `↑`                  | not on row 0 → vim. On row 0: previous block, **last** line, same column. Anytime → same message; block 1 → `top of the day`.                                                               |
+| `Ctrl-d` / `Ctrl-u`      | timeline: open the half-page target block at line 1, column 0. Anytime: vim's own.                                                                                                          |
+| `Esc`                    | to block mode on this block (reveal, focus timeline). Anytime: stays in normal mode, clears pending and message.                                                                            |
+| `Tab`                    | anytime ⇄ timeline                                                                                                                                                                          |
+| `+` `-` `=`, `H` `L`     | as in block mode; the editor reopens on the same line (§3) or on the same-time block of the new day at line 1 (§15.2)                                                                       |
 
 Rows are logical lines (vim `j`/`k` with line wrapping), counted from 0.
 
@@ -562,12 +562,12 @@ text mode it is `{t: block.start, id: null}`.
   there) to the status location. In text mode the column has no visual effect; it persists across
   editor sessions.
 - **Toggle** `Tab` (`routes:23490`):
-  - Timeline → anytime: store `lastTimed = k` and `timelineMode = text|block` (was the editor
-    open?), open the anytime editor at row 0, column 0, column → text.
-  - Anytime → timeline: target = `lastTimed` if it is a valid block index and its row is visible,
-    else the top visible row (§5.9). `timelineMode = text` → open that block's editor at row 0,
-    column 0; else block mode there and focus the timeline. Rows and columns inside blocks are not
-    remembered.
+    - Timeline → anytime: store `lastTimed = k` and `timelineMode = text|block` (was the editor
+      open?), open the anytime editor at row 0, column 0, column → text.
+    - Anytime → timeline: target = `lastTimed` if it is a valid block index and its row is visible,
+      else the top visible row (§5.9). `timelineMode = text` → open that block's editor at row 0,
+      column 0; else block mode there and focus the timeline. Rows and columns inside blocks are not
+      remembered.
 - `j`/`k` never cross between panes.
 - DOM focus: the timeline element in non-text modes (after `focus-timeline`), CodeMirror in text
   mode. Header buttons do not take focus on mouse down.
@@ -576,13 +576,13 @@ text mode it is `{t: block.start, id: null}`.
 
 Entered only from `S d` (§8.2), with the pick on **real today + 1**.
 
-| Key | Action |
-| --- | ------ |
-| `h` / `l` | pick − 1 / + 1 day |
-| `k` `↑` / `j` `↓` | pick − 7 / + 7 days |
-| `Enter` | move the carried lines to the picked day's anytime (§8.2) |
-| `Esc` | cancel: back to the carry's date and block, block mode |
-| `?` | cycle key hints |
+| Key               | Action                                                    |
+| ----------------- | --------------------------------------------------------- |
+| `h` / `l`         | pick − 1 / + 1 day                                        |
+| `k` `↑` / `j` `↓` | pick − 7 / + 7 days                                       |
+| `Enter`           | move the carried lines to the picked day's anytime (§8.2) |
+| `Esc`             | cancel: back to the carry's date and block, block mode    |
+| `?`               | cycle key hints                                           |
 
 Overlay: absolute, `top: 120px`, horizontally centred, z 30, 1 px print border, paper, shadow
 `0 6px 24px` ink 14 %, padding `10px 14px 12px`. Title `MON YYYY` of the pick (e.g. `DEC 2026`;
@@ -598,17 +598,17 @@ clickable.
 Entered only from `S t` (§8.3). State: `carry` (the lines), a block range `[min(anchor,k),
 max(anchor,k)]`, and `carry.isVisual`.
 
-| Key | Action |
-| --- | ------ |
-| `j` `↓` / `k` `↑` | not visual: move the whole range one block, clamped so it stays in `1…last`. Visual: move only the cursor end `k`, clamped to `1…last`. |
-| `Ctrl-d` / `Ctrl-u` | same, by the half-page delta |
-| `>` | longer: the lower end moves down one block (`k+1` if `k ≥ anchor`, else `anchor+1`) |
-| `<` | shorter: no-op on a single block; else the lower end moves up one block |
-| `v` `V` | toggle visual |
-| `+` / `-` | finer / coarser resolution, keeping the range's minutes: new ends = blocks holding `start` and `end − 1`, orientation kept. Undoable. |
-| `Enter` | put down (§8.3) |
-| `Esc` | cancel: back to the carry's date and block, block mode, reveal |
-| `?` | cycle key hints |
+| Key                 | Action                                                                                                                                  |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `j` `↓` / `k` `↑`   | not visual: move the whole range one block, clamped so it stays in `1…last`. Visual: move only the cursor end `k`, clamped to `1…last`. |
+| `Ctrl-d` / `Ctrl-u` | same, by the half-page delta                                                                                                            |
+| `>`                 | longer: the lower end moves down one block (`k+1` if `k ≥ anchor`, else `anchor+1`)                                                     |
+| `<`                 | shorter: no-op on a single block; else the lower end moves up one block                                                                 |
+| `v` `V`             | toggle visual                                                                                                                           |
+| `+` / `-`           | finer / coarser resolution, keeping the range's minutes: new ends = blocks holding `start` and `end − 1`, orientation kept. Undoable.   |
+| `Enter`             | put down (§8.3)                                                                                                                         |
+| `Esc`               | cancel: back to the carry's date and block, block mode, reveal                                                                          |
+| `?`                 | cycle key hints                                                                                                                         |
 
 A range is **shown** (selection tint, range tag, clock labels on the end rows) when `anchor ≠ k` or
 visual is on. The first row of the range gets the dashed placing outline and the carry preview
@@ -619,14 +619,14 @@ visual is on. The first row of the range gets the dashed placing outline and the
 Entered with `V`/`v` in block mode on a timed block (anytime → `the day block has no time`), or
 by dragging in the plan column (§16). `anchor = k`.
 
-| Key | Action |
-| --- | ------ |
-| `j` `↓` / `k` `↑` | move the cursor end, clamped to `1…last`; anchor fixed |
-| `G` | cursor end to the last block |
-| `Ctrl-d` / `Ctrl-u` | half page (minimum block 1) |
-| `Enter` / `b` | block mode with `k` = the range's first block, then the new-time-block prompt over `[first.start, last.end)` (§7.2) |
-| `Esc` / `V` / `v` | cancel: block mode, `k` stays at the cursor end |
-| `?` | cycle key hints |
+| Key                 | Action                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `j` `↓` / `k` `↑`   | move the cursor end, clamped to `1…last`; anchor fixed                                                              |
+| `G`                 | cursor end to the last block                                                                                        |
+| `Ctrl-d` / `Ctrl-u` | half page (minimum block 1)                                                                                         |
+| `Enter` / `b`       | block mode with `k` = the range's first block, then the new-time-block prompt over `[first.start, last.end)` (§7.2) |
+| `Esc` / `V` / `v`   | cancel: block mode, `k` stays at the cursor end                                                                     |
+| `?`                 | cycle key hints                                                                                                     |
 
 Status `V-BLOCK`, location `HH:MM–HH:MM (1H 30M)`. The range draws in the current column (§5.8).
 
@@ -716,11 +716,11 @@ never constrain time blocks.
 - No lines → `nothing to schedule here`. A second key other than `t d m a` → nothing.
 - Sets `carry = { ids, date: shown date, k, isVisual: false }`, mode block, reveal, focus timeline.
 
-| Key | Target |
-| --- | ------ |
-| `S a` | this day's anytime, at once |
-| `S m` | anytime of **real today + 1** (not shown date + 1), at once |
-| `S d` | day picker starting at real today + 1 (§6.7); `Enter` → the pick's anytime |
+| Key   | Target                                                                                                                                                                                                                             |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `S a` | this day's anytime, at once                                                                                                                                                                                                        |
+| `S m` | anytime of **real today + 1** (not shown date + 1), at once                                                                                                                                                                        |
+| `S d` | day picker starting at real today + 1 (§6.7); `Enter` → the pick's anytime                                                                                                                                                         |
 | `S t` | place mode on **today's** timeline (§6.8). Shown date ≠ today → navigate to today, range on the block holding now. Shown date = today → range on the cursor block, or from anytime on `lastTimed` (or the block holding now if 0). |
 
 ### 8.2 Moving lines (`entry:492`, `routes:23831`)
@@ -734,7 +734,7 @@ For each carried line:
 - Otherwise: the line itself moves (date, `t`, new seq); text unchanged.
 
 Then: one undo step, `carry = null`, mode block, message `moved` (one line) or `moved N lines`,
-followed by ` to `, `DOW D MON · ` when the target date differs (e.g. `TUE 8 DEC · `), and
+followed by `to`, `DOW D MON · ` when the target date differs (e.g. `TUE 8 DEC · `), and
 `anytime` or `HH:MM`. Cursor: same date → the block holding the target minute; other date → `k`
 unchanged. The view stays on the shown date. Because of the anytime rule (§6.1), `S a`, and any
 scheduling that leaves the cursor at k = 0, ends in the anytime editor.
@@ -757,19 +757,19 @@ Range minutes `a = first.start`, `o = last.end`.
 `text = indent + mark + body`. Indent is spaces; level = `floor(indent / 2)`. The mark must follow
 the indent directly and includes its trailing space. Marks, tested in this order:
 
-| Mark    | Kind        | Meaning                     |
-| ------- | ----------- | --------------------------- |
-| `[ ] `  | `task`      | task, open                  |
-| `[/] `  | `started`   | task, started               |
-| `[x] `  | `done`      | task, done                  |
-| `[>] `  | `migrated`  | task, migrated (left behind by a move to another day) |
-| `[<] `  | `scheduled` | task, scheduled (no key sets it; typing or import only) |
-| `[-] `  | `dropped`   | task, dropped               |
-| `- `    | `note`      | note                        |
-| `! `    | `idea`      | idea                        |
-| `# `    | `h1`        | heading 1                   |
-| `## `   | `h2`        | heading 2                   |
-| `### `  | `h3`        | heading 3                   |
+| Mark   | Kind        | Meaning                                                 |
+| ------ | ----------- | ------------------------------------------------------- |
+| `[ ] ` | `task`      | task, open                                              |
+| `[/] ` | `started`   | task, started                                           |
+| `[x] ` | `done`      | task, done                                              |
+| `[>] ` | `migrated`  | task, migrated (left behind by a move to another day)   |
+| `[<] ` | `scheduled` | task, scheduled (no key sets it; typing or import only) |
+| `[-] ` | `dropped`   | task, dropped                                           |
+| `- `   | `note`      | note                                                    |
+| `! `   | `idea`      | idea                                                    |
+| `# `   | `h1`        | heading 1                                               |
+| `## `  | `h2`        | heading 2                                               |
+| `### ` | `h3`        | heading 3                                               |
 
 No match → **plain** (no mark). `##x`, `[x]x`, `-x` are plain.
 
@@ -778,11 +778,11 @@ No match → **plain** (no mark). `##x`, `[x]x`, `-x` are plain.
 Applied to the editor's cursor line; only the prefix (indent + mark) is replaced, the body and
 caret stay (`routes:22571`, `routes:24415`).
 
-| Key | Rule |
-| --- | ---- |
-| `Ctrl+K` cycle state | `[ ]` → `[/]` → `[x]` → `[ ]`; any other line (other states, note, idea, heading, plain) → `[ ]` |
-| `Ctrl+L` cycle type | any task state → note `- `; note → idea `! `; idea → plain (mark removed); plain or heading → `[ ]` |
-| `Ctrl+Shift+K` drop | `[-]` → `[ ]`; anything else → `[-]` |
+| Key                  | Rule                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `Ctrl+K` cycle state | `[ ]` → `[/]` → `[x]` → `[ ]`; any other line (other states, note, idea, heading, plain) → `[ ]`    |
+| `Ctrl+L` cycle type  | any task state → note `- `; note → idea `! `; idea → plain (mark removed); plain or heading → `[ ]` |
+| `Ctrl+Shift+K` drop  | `[-]` → `[ ]`; anything else → `[-]`                                                                |
 
 Indent is always kept. Becoming done plays the done animation (§11.4).
 
@@ -845,11 +845,11 @@ line becomes plain). Otherwise normal Backspace.
 
 ### 10.6 Headings (`routes:22361`, CSS `_1y6nk`, tokens §19)
 
-| | Font | Size | Line height | Above | Below | Decoration (in the space above) |
-|-|------|------|-------------|-------|-------|---------------------------------|
-| h1 | heading, 400 | 64 px | ×1.05 = 67.2 px | 60 px | 6 px | four 1 px `rule` lines, 4 px apart, starting 19 px below the line top, full width |
-| h2 | heading, 400 | 42 px | ×1.1 = 46.2 px | 46 px | 4 px | dotted line: 1 px `rule` dots on a 4 px pitch, 18 px below the line top |
-| h3 | heading, 400 | 28 px | ×1.2 = 33.6 px | 22 px | 2 px | none |
+|     | Font         | Size  | Line height     | Above | Below | Decoration (in the space above)                                                   |
+| --- | ------------ | ----- | --------------- | ----- | ----- | --------------------------------------------------------------------------------- |
+| h1  | heading, 400 | 64 px | ×1.05 = 67.2 px | 60 px | 6 px  | four 1 px `rule` lines, 4 px apart, starting 19 px below the line top, full width |
+| h2  | heading, 400 | 42 px | ×1.1 = 46.2 px  | 46 px | 4 px  | dotted line: 1 px `rule` dots on a 4 px pitch, 18 px below the line top           |
+| h3  | heading, 400 | 28 px | ×1.2 = 33.6 px  | 22 px | 2 px  | none                                                                              |
 
 A heading that is a block's first line uses 32 px above and no decoration. Same rules in the
 editor and the read view.
@@ -896,17 +896,17 @@ Shared pieces:
   `M3 2H12.5A1 1 0 0 1 13.5 3V12.5A1 1 0 0 1 12.5 13.5H3A1 1 0 0 1 2 12.5V3A1 1 0 0 1 3 2ZM3.5 3.5H12V12H3.5Z`
 - `SLASH` (stroke): `M5.75 9.75L9.75 5.75`
 
-| Kind | Paths |
-| ---- | ----- |
-| task (open) | `FRAME` |
-| started | `FRAME`, `SLASH` |
-| done | `FRAME`, `SLASH`, stroke `M5.75 5.75L9.75 9.75` |
-| migrated | `FRAME`, stroke `M7.25 6.25L9 8L7.25 9.75` (chevron right) |
-| scheduled | `FRAME`, stroke `M8.75 6.25L7 8L8.75 9.75` (chevron left) |
-| dropped | `FRAME`, fill `M5.5 7H10A0.5 0.5 0 0 1 10.5 7.5V8A0.5 0.5 0 0 1 10 8.5H5.5A0.5 0.5 0 0 1 5 8V7.5A0.5 0.5 0 0 1 5.5 7Z` (bar 5…10.5 × 7…8.5, r 0.5) |
-| note | fill `M2.5 7H13A0.5 0.5 0 0 1 13.5 7.5V8A0.5 0.5 0 0 1 13 8.5H2.5A0.5 0.5 0 0 1 2 8V7.5A0.5 0.5 0 0 1 2.5 7Z` (bar 2…13.5 × 7…8.5, r 0.5) |
-| idea | stroke `M5.75 10.25V9.12A3.5 3.5 0 1 1 9.75 9.12V10.25H5.75Z` (bulb), fill `M6.5 12H9A0.5 0.5 0 0 1 9.5 12.5V13A0.5 0.5 0 0 1 9 13.5H6.5A0.5 0.5 0 0 1 6 13V12.5A0.5 0.5 0 0 1 6.5 12Z` (base 6…9.5 × 12…13.5) |
-| event (calendar) | stroke `M7.75 2.75L12.75 12.75H2.75Z` (triangle) |
+| Kind             | Paths                                                                                                                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| task (open)      | `FRAME`                                                                                                                                                                                                        |
+| started          | `FRAME`, `SLASH`                                                                                                                                                                                               |
+| done             | `FRAME`, `SLASH`, stroke `M5.75 5.75L9.75 9.75`                                                                                                                                                                |
+| migrated         | `FRAME`, stroke `M7.25 6.25L9 8L7.25 9.75` (chevron right)                                                                                                                                                     |
+| scheduled        | `FRAME`, stroke `M8.75 6.25L7 8L8.75 9.75` (chevron left)                                                                                                                                                      |
+| dropped          | `FRAME`, fill `M5.5 7H10A0.5 0.5 0 0 1 10.5 7.5V8A0.5 0.5 0 0 1 10 8.5H5.5A0.5 0.5 0 0 1 5 8V7.5A0.5 0.5 0 0 1 5.5 7Z` (bar 5…10.5 × 7…8.5, r 0.5)                                                             |
+| note             | fill `M2.5 7H13A0.5 0.5 0 0 1 13.5 7.5V8A0.5 0.5 0 0 1 13 8.5H2.5A0.5 0.5 0 0 1 2 8V7.5A0.5 0.5 0 0 1 2.5 7Z` (bar 2…13.5 × 7…8.5, r 0.5)                                                                      |
+| idea             | stroke `M5.75 10.25V9.12A3.5 3.5 0 1 1 9.75 9.12V10.25H5.75Z` (bulb), fill `M6.5 12H9A0.5 0.5 0 0 1 9.5 12.5V13A0.5 0.5 0 0 1 9 13.5H6.5A0.5 0.5 0 0 1 6 13V12.5A0.5 0.5 0 0 1 6.5 12Z` (base 6…9.5 × 12…13.5) |
+| event (calendar) | stroke `M7.75 2.75L12.75 12.75H2.75Z` (triangle)                                                                                                                                                               |
 
 The set also defines `block` (fill, `M5 4H11A1 1 0 0 1 12 5V11A1 1 0 0 1 11 12H5A1 1 0 0 1 4 11V5A1 1 0 0 1 5 4Z`)
 for time blocks on the marks page; the day view does not draw it.
@@ -958,11 +958,11 @@ scale 0.35 → 1 and fade 1 → 0 over 520 ms, then disappear. Skipped under red
 - Mode id: `range` → `block-visual`; `text` → the vim mode (`normal`, `insert`, `visual`);
   `place` → `place`; `picker` → `day-picker`; else `block` (`routes:23440`).
 - Context stack, outermost first (`routes:23451`):
-  - day picker: `global, day`
-  - block-visual, place: `global, day, timeline`
-  - anytime (k = 0): `global, day, block, anytime`
-  - block mode in the time block column: `global, day, timeline, plan`
-  - otherwise: `global, day, timeline, text, block`
+    - day picker: `global, day`
+    - block-visual, place: `global, day, timeline`
+    - anytime (k = 0): `global, day, block, anytime`
+    - block mode in the time block column: `global, day, timeline, plan`
+    - otherwise: `global, day, timeline, text, block`
 - Bindings for the mode whose command is not `proposed`. A binding is **effective** if, scanning
   the stack innermost-first, the first binding with its key belongs to it (inner shadows outer).
 - Title: `<INNERMOST CONTEXT NAME> · <MODE NAME>`, uppercase (e.g. `BLOCK · BLOCK MODE`,
@@ -972,7 +972,7 @@ scale 0.35 → 1 and fade 1 → 0 over 520 ms, then disappear. Skipped under red
   keys of its own here.`
 - In a section, a key sequence's first key becomes a **group row** (`g`, `+ go to`, count) when
   more than one sequence in that section starts with it; otherwise the bindings are listed, merged
-  by command: keys joined with ` / `, then the command label.
+  by command: keys joined with `/`, then the command label.
 - A **to tag** follows the label when the command leads to a different mode (filled print tag,
   mode name without " mode", uppercase: `INSERT`, `BLOCK`, `PLACE`, `DAY PICKER`, `BLOCK VISUAL`,
   `NORMAL`) or changes focus (outlined tag: `TIME BLOCK COLUMN`, `TEXT COLUMN`, `ANYTIME ⇄
@@ -989,7 +989,7 @@ top and left only, paper, shadow `−4px −4px 14px` ink 8 %, padding `6px 12px
 text font, `max-height: 70vh`, scrolls. Title label font 11 px/18 px, weight 500, letter-spacing
 0.1em, print; its `kbd` text font 700 13 px. Section headings label font 10 px/18 px, weight 500,
 letter-spacing 0.1em, muted, 6 px above. Rows: two columns `6ch auto`, gap 12 px; keys bold; the
-` / ` separator muted; group labels print italic with a muted count; to tags label font 9.5 px/14 px
+`/` separator muted; group labels print italic with a muted count; to tags label font 9.5 px/14 px
 weight 500, letter-spacing 0.06em, padding `0 4px`, 6 px left margin.
 
 ## 14. Status bar and messages
@@ -1002,24 +1002,24 @@ apart, wraps.
 - **Mode chip** (bold, letter-spacing 0.08em, padding `0 10px`, full height, print background,
   paper text; **ink** background for INSERT and TITLE):
 
-  | State | Chip |
-  | ----- | ---- |
-  | confirm open | `CONFIRM` |
-  | prompt open | `TITLE` |
-  | text mode | `NORMAL`, `INSERT` or `VISUAL` from vim |
-  | block | `BLOCK` |
-  | range | `V-BLOCK` |
-  | place | `PLACE`, `V-PLACE` when visual |
-  | picker | `PICK DAY` |
+    | State        | Chip                                    |
+    | ------------ | --------------------------------------- |
+    | confirm open | `CONFIRM`                               |
+    | prompt open  | `TITLE`                                 |
+    | text mode    | `NORMAL`, `INSERT` or `VISUAL` from vim |
+    | block        | `BLOCK`                                 |
+    | range        | `V-BLOCK`                               |
+    | place        | `PLACE`, `V-PLACE` when visual          |
+    | picker       | `PICK DAY`                              |
 
 - **Location** (print, tabular, letter-spacing 0.04em):
-  - picker: `WED 9 DEC` (the pick)
-  - a shown range: `HH:MM–HH:MM (1H 30M)`
-  - anytime: `ANYTIME · WED 9`
-  - timed block: `HH:MM–HH:MM · 30M`, length via `resLabel` (so a joined 90-minute block reads
-    `1.5H`)
-  - plus ` · TIME BLOCK COLUMN` and ` · <title> HH:MM–HH:MM` in block mode in that column (§6.6)
-  - plus ` · NOT SAVED` while storage is loading or failed
+    - picker: `WED 9 DEC` (the pick)
+    - a shown range: `HH:MM–HH:MM (1H 30M)`
+    - anytime: `ANYTIME · WED 9`
+    - timed block: `HH:MM–HH:MM · 30M`, length via `resLabel` (so a joined 90-minute block reads
+      `1.5H`)
+    - plus ` · TIME BLOCK COLUMN` and ` · <title> HH:MM–HH:MM` in block mode in that column (§6.6)
+    - plus ` · NOT SAVED` while storage is loading or failed
 - **Message**: bold, `role=status`.
 
 ### 14.2 Message lifetime
@@ -1030,28 +1030,28 @@ too. Messages set in other modes stay until one of those happens.
 
 ### 14.3 Message catalogue
 
-| Message | When |
-| ------- | ---- |
-| `anytime is one block; Tab goes to the timeline` | `j`/`k` past the anytime block |
-| `top of the day` / `end of the day` | `k`/`j` past the first/last timed block |
-| `5 minutes is the finest` | `+` at 5 min; `s` on a 5-minute block |
-| `an hour is the widest` | `-` at 60 min |
-| `the day block has no time` | `s` or `V` on anytime |
-| `nothing to join` | `J` on the last block |
-| `undone` / `redone` / `nothing to undo` / `nothing to redo` | undo/redo |
-| `N line(s) cut` / `N line(s) yanked` / `nothing in this block` | `d d` / `y y` |
-| `register is empty` | `p` / `P` |
-| `line keys work in the text column: l` | line key in the time block column |
-| `time block keys work in the time block column: h` | time block key in the text column |
-| `anytime has no time blocks` | `h` or plan-column `o` on anytime (unreachable, §20) |
-| `no time block here` / `calendar event, read only here` | time block key without a time block |
-| `<title> HH:MM–HH:MM[ · pushed A, B]` | time block moved or resized |
-| `that would push past the day's edge` / `too short` | move/resize refused |
-| `overlaps <title>; time blocks never overlap` | create over an existing time block |
-| `removed <title>` / `kept` | confirm answered |
-| `nothing to schedule here` | `S` with no lines |
-| `moved[ N lines] to [DOW D MON · ]anytime\|HH:MM` | scheduling done |
-| `can't reach your journal yet; nothing is saved` and the `journal: …` / `a saved day could not be read: …` family | storage (§2.1) |
+| Message                                                                                                           | When                                                 |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `anytime is one block; Tab goes to the timeline`                                                                  | `j`/`k` past the anytime block                       |
+| `top of the day` / `end of the day`                                                                               | `k`/`j` past the first/last timed block              |
+| `5 minutes is the finest`                                                                                         | `+` at 5 min; `s` on a 5-minute block                |
+| `an hour is the widest`                                                                                           | `-` at 60 min                                        |
+| `the day block has no time`                                                                                       | `s` or `V` on anytime                                |
+| `nothing to join`                                                                                                 | `J` on the last block                                |
+| `undone` / `redone` / `nothing to undo` / `nothing to redo`                                                       | undo/redo                                            |
+| `N line(s) cut` / `N line(s) yanked` / `nothing in this block`                                                    | `d d` / `y y`                                        |
+| `register is empty`                                                                                               | `p` / `P`                                            |
+| `line keys work in the text column: l`                                                                            | line key in the time block column                    |
+| `time block keys work in the time block column: h`                                                                | time block key in the text column                    |
+| `anytime has no time blocks`                                                                                      | `h` or plan-column `o` on anytime (unreachable, §20) |
+| `no time block here` / `calendar event, read only here`                                                           | time block key without a time block                  |
+| `<title> HH:MM–HH:MM[ · pushed A, B]`                                                                             | time block moved or resized                          |
+| `that would push past the day's edge` / `too short`                                                               | move/resize refused                                  |
+| `overlaps <title>; time blocks never overlap`                                                                     | create over an existing time block                   |
+| `removed <title>` / `kept`                                                                                        | confirm answered                                     |
+| `nothing to schedule here`                                                                                        | `S` with no lines                                    |
+| `moved[ N lines] to [DOW D MON · ]anytime\|HH:MM`                                                                 | scheduling done                                      |
+| `can't reach your journal yet; nothing is saved` and the `journal: …` / `a saved day could not be read: …` family | storage (§2.1)                                       |
 
 ## 15. Day header and day navigation
 
@@ -1068,12 +1068,12 @@ auto auto`, padding `0 16px`.
   a top label (`W49` on Mondays, the month on the 1st, both joined by a space; 0.8em, muted,
   letter-spacing 0.04em), then a 2.4em box with the two-digit day, the weekday (`MON`, 0.72em,
   muted, letter-spacing 0.06em) and a 4 px dot.
-  - weekend: day number muted · week start (non-empty label): 1 px `rule` line on the left ·
-    filled (the day has lines or time blocks, `entry:161`): dot ink · today: box ink, text paper,
-    number bold, dot paper if filled · shown: 1 px ink outline, number ink · hover: print 16 %.
-  - Centres the shown day: instantly on first render and on resize, smoothly when the date
-    changes. A wheel or touch scroll by the user stops the auto-centring until the date changes.
-  - Click a cell → go to that day (§15.2).
+    - weekend: day number muted · week start (non-empty label): 1 px `rule` line on the left ·
+      filled (the day has lines or time blocks, `entry:161`): dot ink · today: box ink, text paper,
+      number bold, dot paper if filled · shown: 1 px ink outline, number ink · hover: print 16 %.
+    - Centres the shown day: instantly on first render and on resize, smoothly when the date
+      changes. A wheel or touch scroll by the user stops the auto-centring until the date changes.
+    - Click a cell → go to that day (§15.2).
 - **Resolution** (1 px `rule` left border, padding-left 18): buttons `1H 30M 15M 5M`, 2.2em tall,
   1 px `rule` borders collapsed, padding `0 0.7em`, letter-spacing 0.06em; the current one
   print-filled with paper text. `LOCAL` (muted, letter-spacing 0.08em) after them when the day has
@@ -1099,11 +1099,11 @@ the timeline.
   already open in the editor, CodeMirror handles the click. Otherwise open the editor there at the
   **last row, column 0**. Any open prompt closes.
 - **Press on a timed row's plan cell**:
-  - On a resize handle → start a resize drag (below).
-  - Otherwise: cursor to that block, time block column, block mode. If no time block covers the
-    block, block-visual starts anchored there; dragging more than 3 px extends the range to the row
-    under the pointer (timed rows only); release after a drag → the new-time-block prompt over the
-    range; release without a drag → back to block mode on the anchor.
+    - On a resize handle → start a resize drag (below).
+    - Otherwise: cursor to that block, time block column, block mode. If no time block covers the
+      block, block-visual starts anchored there; dragging more than 3 px extends the range to the row
+      under the pointer (timed rows only); release after a drag → the new-time-block prompt over the
+      range; release without a drag → back to block mode on the anchor.
 - **Press on a time block card**: cursor to the block holding its start, time block column, block
   mode.
 - **Resize drag** on a card's handle: select the card as above, then while dragging snap the
@@ -1157,92 +1157,92 @@ App header (`index:18997`, CSS `_1rpoe`): 40 px, paper, 1 px print bottom border
 
 Base pairs (`index-DejZAxPj.css :root`):
 
-| Token | Light | Dark |
-| ----- | ----- | ---- |
-| `paper` (background) | `#f7f7f3` | `#151817` |
-| `ink` (text) | `#1f2328` | `#e3e4df` |
+| Token                  | Light     | Dark      |
+| ---------------------- | --------- | --------- |
+| `paper` (background)   | `#f7f7f3` | `#151817` |
+| `ink` (text)           | `#1f2328` | `#e3e4df` |
 | `print` (accent, teal) | `#37726a` | `#7db3a9` |
-| `muted` | `#6a6f73` | `#969a9c` |
+| `muted`                | `#6a6f73` | `#969a9c` |
 
 Derived (CSS expression → value; `#rrggbbaa` keeps the alpha, "on paper" is the flattened colour):
 
-| Token / use | Expression | Light | Dark |
-| ----------- | ---------- | ----- | ---- |
-| `hair` (global) | print 22 % | `#37726a38` · on paper `#cddad5` | `#7db3a938` · `#2c3a37` |
-| `hair` inside the day page | print 16 % | `#37726a29` · `#d8e2dd` | `#7db3a929` · `#26312e` |
-| `rule` | print 45 % | `#37726a73` · `#a1bbb5` | `#7db3a973` · `#445e59` |
-| `print-60` | print 70 % over paper | `#719a93` | `#5e857d` |
-| hour row border | print 75 % | `#37726abf` · `#67938c` | `#7db3a9bf` · `#638c85` |
-| minute row border (dashed) | print 30 % | `#37726a4d` · `#bdcfca` | `#7db3a94d` · `#344743` |
-| time block card | print 14 % over paper | `#dce4e0` | `#242e2b` |
-| text selection | print 28 % | `#37726a47` · `#c1d2cd` | `#7db3a947` · `#324340` |
-| selected rows tint | ink 10 % | `#1f23281a` · `#e1e2df` | `#e3e4df1a` · `#2a2c2b` |
-| range frame in plan column | ink 6 % over paper | `#eaeae7` | `#212423` |
-| hover | print 14 % (16 % in the day strip) | `#37726a24` | `#7db3a924` |
-| scrollbar thumb / hover | print 35 % / 65 % | `#37726a59` / `#37726aa6` | `#7db3a959` / `#7db3a9a6` |
-| overlay shadows | ink 14 % (picker), 8 % (hints) | `#1f232824` / `#1f232814` | `#e3e4df24` / `#e3e4df14` |
-| clash badge | fixed | `#a1361f` | `#f08c70` |
+| Token / use                | Expression                         | Light                            | Dark                      |
+| -------------------------- | ---------------------------------- | -------------------------------- | ------------------------- |
+| `hair` (global)            | print 22 %                         | `#37726a38` · on paper `#cddad5` | `#7db3a938` · `#2c3a37`   |
+| `hair` inside the day page | print 16 %                         | `#37726a29` · `#d8e2dd`          | `#7db3a929` · `#26312e`   |
+| `rule`                     | print 45 %                         | `#37726a73` · `#a1bbb5`          | `#7db3a973` · `#445e59`   |
+| `print-60`                 | print 70 % over paper              | `#719a93`                        | `#5e857d`                 |
+| hour row border            | print 75 %                         | `#37726abf` · `#67938c`          | `#7db3a9bf` · `#638c85`   |
+| minute row border (dashed) | print 30 %                         | `#37726a4d` · `#bdcfca`          | `#7db3a94d` · `#344743`   |
+| time block card            | print 14 % over paper              | `#dce4e0`                        | `#242e2b`                 |
+| text selection             | print 28 %                         | `#37726a47` · `#c1d2cd`          | `#7db3a947` · `#324340`   |
+| selected rows tint         | ink 10 %                           | `#1f23281a` · `#e1e2df`          | `#e3e4df1a` · `#2a2c2b`   |
+| range frame in plan column | ink 6 % over paper                 | `#eaeae7`                        | `#212423`                 |
+| hover                      | print 14 % (16 % in the day strip) | `#37726a24`                      | `#7db3a924`               |
+| scrollbar thumb / hover    | print 35 % / 65 %                  | `#37726a59` / `#37726aa6`        | `#7db3a959` / `#7db3a9a6` |
+| overlay shadows            | ink 14 % (picker), 8 % (hints)     | `#1f232824` / `#1f232814`        | `#e3e4df24` / `#e3e4df14` |
+| clash badge                | fixed                              | `#a1361f`                        | `#f08c70`                 |
 
 Calendar colours by hue (`oklch`, converted to sRGB):
 
-| Use | Expression (light / dark) | Hue 50 (Personal) L / D | Hue 250 (Work) L / D | Hue 160 (other) L / D |
-| --- | ------------------------- | ----------------------- | -------------------- | --------------------- |
-| row fill, one event | `oklch(.95 .03 h)` / `oklch(.27 .035 h)` | `#ffe9dd` / `#342117` | `#e0f1ff` / `#192837` | `#def5e8` / `#162c20` |
-| row fill, clash | `oklch(.89 .05 h)` / `oklch(.33 .05 h)` | `#f7d2be` / `#4a2d1d` | `#c3defb` / `#21374e` | `#bfe6d0` / `#1c3d2c` |
-| event head tone | `oklch(.45 .1 h)` / `oklch(.8 .08 h)` | `#80421a` / `#e9af90` | `#23588a` / `#97c2f0` | `#056641` / `#90ceac` |
+| Use                 | Expression (light / dark)                | Hue 50 (Personal) L / D | Hue 250 (Work) L / D  | Hue 160 (other) L / D |
+| ------------------- | ---------------------------------------- | ----------------------- | --------------------- | --------------------- |
+| row fill, one event | `oklch(.95 .03 h)` / `oklch(.27 .035 h)` | `#ffe9dd` / `#342117`   | `#e0f1ff` / `#192837` | `#def5e8` / `#162c20` |
+| row fill, clash     | `oklch(.89 .05 h)` / `oklch(.33 .05 h)`  | `#f7d2be` / `#4a2d1d`   | `#c3defb` / `#21374e` | `#bfe6d0` / `#1c3d2c` |
+| event head tone     | `oklch(.45 .1 h)` / `oklch(.8 .08 h)`    | `#80421a` / `#e9af90`   | `#23588a` / `#97c2f0` | `#056641` / `#90ceac` |
 
 ### 19.2 Type
 
-| Role | Family (fallbacks) | Use |
-| ---- | ------------------ | --- |
-| text | **TX-02 Condensed** 400/700 (`ui-monospace, Menlo, monospace`); woff2 files ship in `assets/` | body 16 px/28 px, ligatures off; header 13 px; status 14 px |
-| label | **Jost** 400/500 from Google Fonts (`Helvetica Neue, Arial, sans-serif`) | ruler, events, cards, tags, hint titles, picker labels |
-| heading | **Instrument Serif** 400 (`Georgia, serif`); woff2 in `assets/` | headings, app name |
+| Role    | Family (fallbacks)                                                                            | Use                                                         |
+| ------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| text    | **TX-02 Condensed** 400/700 (`ui-monospace, Menlo, monospace`); woff2 files ship in `assets/` | body 16 px/28 px, ligatures off; header 13 px; status 14 px |
+| label   | **Jost** 400/500 from Google Fonts (`Helvetica Neue, Arial, sans-serif`)                      | ruler, events, cards, tags, hint titles, picker labels      |
+| heading | **Instrument Serif** 400 (`Georgia, serif`); woff2 in `assets/`                               | headings, app name                                          |
 
 Sizes: see each component. Tabular numbers wherever times or dates show.
 
 ### 19.3 Spacing and sizes
 
-| Token | Value |
-| ----- | ----- |
-| `--header-height` (app header) | 40 px |
-| `--bar-size` (day header base) | 13 px → header 67.6 px |
-| `--ruler` | 92 px |
-| `--plan` | 132 px |
-| `--sig` | 28 px |
-| `--gut` (text left padding) | 14 px; right padding 12 px |
-| `--plan-inset` | 4 px |
-| line height | 28 px |
-| row min height | 28 px timed, 56 px anytime |
-| `--h1/2/3-size` | 64 / 42 / 28 px |
-| `--h1/2/3-lh` | 1.05 / 1.1 / 1.2 |
-| `--h1/2/3-above`, `-below` | 60/6, 46/4, 22/2 px; first heading above 32 px |
-| wide breakpoint | 1280 px |
-| pane split (narrow) | anytime 35 : timeline 65 |
-| timeline tail | 45vh |
-| prompt bar | min 34 px; status bar min 30 px |
-| scrollbars | 6 px |
-| z-order | rows 0, row text 1, layers 3, plan cursor 4, now line and plan range 5, hints 20, picker 30 |
+| Token                          | Value                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------- |
+| `--header-height` (app header) | 40 px                                                                                       |
+| `--bar-size` (day header base) | 13 px → header 67.6 px                                                                      |
+| `--ruler`                      | 92 px                                                                                       |
+| `--plan`                       | 132 px                                                                                      |
+| `--sig`                        | 28 px                                                                                       |
+| `--gut` (text left padding)    | 14 px; right padding 12 px                                                                  |
+| `--plan-inset`                 | 4 px                                                                                        |
+| line height                    | 28 px                                                                                       |
+| row min height                 | 28 px timed, 56 px anytime                                                                  |
+| `--h1/2/3-size`                | 64 / 42 / 28 px                                                                             |
+| `--h1/2/3-lh`                  | 1.05 / 1.1 / 1.2                                                                            |
+| `--h1/2/3-above`, `-below`     | 60/6, 46/4, 22/2 px; first heading above 32 px                                              |
+| wide breakpoint                | 1280 px                                                                                     |
+| pane split (narrow)            | anytime 35 : timeline 65                                                                    |
+| timeline tail                  | 45vh                                                                                        |
+| prompt bar                     | min 34 px; status bar min 30 px                                                             |
+| scrollbars                     | 6 px                                                                                        |
+| z-order                        | rows 0, row text 1, layers 3, plan cursor 4, now line and plan range 5, hints 20, picker 30 |
 
 ## 20. Keys that work but are missing from the keymap data
 
-| Key | Where | Does |
-| --- | ----- | ---- |
-| `v` | block | starts block-visual like `V` (`routes:23981`) |
-| `v` | block-visual | cancels like `V`/`Esc` |
-| `b` | block-visual | makes the time block like `Enter` (`routes:24036`) |
-| `↑` `↓` | every mode | normalised to `k`/`j` (`routes:24405`): previous/next block, picker week, place, range, normal-mode block edges |
-| `Ctrl+/` | every mode | same as `Ctrl+?` |
-| `?` | place, day picker | cycles hints (data lists block and block-visual only) |
-| `Esc` | block | clears the message and closes hints |
-| `Ctrl-d` / `Ctrl-u` | place | move by half a page |
-| `S Esc` | normal | cancels the pending `S` |
-| `Tab` / `Shift+Tab` | insert | indent / outdent the selected lines by 2 spaces (§10.4) |
-| `Backspace` | insert | at the mark end, removes the mark (§10.5) |
-| `Enter` | insert | entry continuation / outdent (§10.3) |
-| `:wq` `:x` | normal | leave the block (data lists `:wq` only); `:w` `:W` `:wa` do nothing |
-| any key | confirm | consumed; only `d` confirms |
-| `Enter` / `Esc` | prompt | commit / cancel |
+| Key                 | Where             | Does                                                                                                            |
+| ------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| `v`                 | block             | starts block-visual like `V` (`routes:23981`)                                                                   |
+| `v`                 | block-visual      | cancels like `V`/`Esc`                                                                                          |
+| `b`                 | block-visual      | makes the time block like `Enter` (`routes:24036`)                                                              |
+| `↑` `↓`             | every mode        | normalised to `k`/`j` (`routes:24405`): previous/next block, picker week, place, range, normal-mode block edges |
+| `Ctrl+/`            | every mode        | same as `Ctrl+?`                                                                                                |
+| `?`                 | place, day picker | cycles hints (data lists block and block-visual only)                                                           |
+| `Esc`               | block             | clears the message and closes hints                                                                             |
+| `Ctrl-d` / `Ctrl-u` | place             | move by half a page                                                                                             |
+| `S Esc`             | normal            | cancels the pending `S`                                                                                         |
+| `Tab` / `Shift+Tab` | insert            | indent / outdent the selected lines by 2 spaces (§10.4)                                                         |
+| `Backspace`         | insert            | at the mark end, removes the mark (§10.5)                                                                       |
+| `Enter`             | insert            | entry continuation / outdent (§10.3)                                                                            |
+| `:wq` `:x`          | normal            | leave the block (data lists `:wq` only); `:w` `:W` `:wa` do nothing                                             |
+| any key             | confirm           | consumed; only `d` confirms                                                                                     |
+| `Enter` / `Esc`     | prompt            | commit / cancel                                                                                                 |
 
 The data's `h` binding in the `anytime` context (`anytime.noTimeBlocks`) is unreachable: anytime is
 always in the editor, where `h` is vim's. Vim's own default keymap (`routes:76`…, arrows, `<C-[>`,

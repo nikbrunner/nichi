@@ -27,8 +27,9 @@ nichi is a Vite+ workspace with the core in `packages/core`.
   configs anyway.
 - Moving the core out later rewrites every import that reaches it, in the middle of building the
   sync server.
-- A package that doesn't depend on React or Tauri can't import them, so the boundary holds without
-  a lint rule.
+- Each package lists its dependencies in its own `package.json`, and Knip fails any import of a
+  package that list leaves out. The core lists neither React nor Tauri, so the boundary holds
+  without a deny list to keep up to date.
 - Vite+ runs a workspace from one root `vite.config.ts` for lint, format and staged checks, and runs
   tasks across packages in dependency order, so the second package costs a short `package.json`
   and a small config.
@@ -43,4 +44,4 @@ nichi is a Vite+ workspace with the core in `packages/core`.
 - `apps/cli` and `apps/server` join in their stages, each with its own `DocStorage` where it needs
   one. The CLI's runs on `node:fs`.
 - The CLI changes days through the same commands as the app.
-- Enforced by: the dependencies in each package's `package.json`.
+- Enforced by: Knip's unlisted dependencies check, run by `npm run verify:knip`.

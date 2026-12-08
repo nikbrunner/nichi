@@ -22,17 +22,17 @@ The logic lives in TypeScript, not Rust, so the PWA and a later mobile build reu
 
 nichi is a React app in Tauri 2 ([ADR 2](adr/0002-the-stack.md)).
 
-| Concern | Choice |
-| --- | --- |
-| Desktop shell | Tauri 2, macOS first |
-| UI | React 19, strict TypeScript |
-| Build and tooling | Vite+ (`vp`) |
-| Routing | TanStack Router, file-based, browser history |
-| State | URL for where the user is, TanStack Store for the open days, TanStack Query for calendars ([ADR 3](adr/0003-where-state-lives.md)) |
-| Parsing and validation | Zod, at every boundary where data enters (files, keymap, later the network) |
-| Styles | CSS Modules, CVA for variants, theme tokens as CSS custom properties |
-| Block editor | CodeMirror 6 with vim bindings |
-| Tests | Vitest for model, keymap and storage; Playwright for end-to-end, against the dev server |
+| Concern                | Choice                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop shell          | Tauri 2, macOS first                                                                                                               |
+| UI                     | React 19, strict TypeScript                                                                                                        |
+| Build and tooling      | Vite+ (`vp`)                                                                                                                       |
+| Routing                | TanStack Router, file-based, browser history                                                                                       |
+| State                  | URL for where the user is, TanStack Store for the open days, TanStack Query for calendars ([ADR 3](adr/0003-where-state-lives.md)) |
+| Parsing and validation | Zod, at every boundary where data enters (files, keymap, later the network)                                                        |
+| Styles                 | CSS Modules, CVA for variants, theme tokens as CSS custom properties                                                               |
+| Block editor           | CodeMirror 6 with vim bindings                                                                                                     |
+| Tests                  | Vitest for model, keymap and storage; Playwright for end-to-end, against the dev server                                            |
 
 Repo conventions follow the `nbr-repo-conventions` and `nbr-repo-setup` skills.
 
@@ -76,20 +76,20 @@ Storage moves file texts with versions, and the core parses, splices and merges 
 
 ```ts
 interface DocStorage {
-  read(path: string): Promise<{ text: string; version: string } | null>
-  write(path: string, text: string, baseVersion: string | null): Promise<WriteResult>
-  remove(path: string, baseVersion: string): Promise<WriteResult>
-  list(prefix: string): Promise<string[]>
-  watch(onChange: (path: string) => void): Unsubscribe
+    read(path: string): Promise<{ text: string; version: string } | null>;
+    write(path: string, text: string, baseVersion: string | null): Promise<WriteResult>;
+    remove(path: string, baseVersion: string): Promise<WriteResult>;
+    list(prefix: string): Promise<string[]>;
+    watch(onChange: (path: string) => void): Unsubscribe;
 }
 ```
 
-| Implementation | Where | For |
-| --- | --- | --- |
-| `memoryDocStorage` | `packages/core` | tests and plain browser dev |
-| `fsDocStorage` | `apps/nichi` | the data folder, through Tauri's fs plugin |
-| a `node:fs` storage | `apps/cli` | the agent CLI |
-| a sync storage | later | the sync server |
+| Implementation      | Where           | For                                        |
+| ------------------- | --------------- | ------------------------------------------ |
+| `memoryDocStorage`  | `packages/core` | tests and plain browser dev                |
+| `fsDocStorage`      | `apps/nichi`    | the data folder, through Tauri's fs plugin |
+| a `node:fs` storage | `apps/cli`      | the agent CLI                              |
+| a sync storage      | later           | the sync server                            |
 
 ### Folder layout
 
@@ -109,12 +109,12 @@ A day is a Markdown file, and nichi never loses what is in it ([ADR 6](adr/0006-
 nichi: 1
 date: 2026-12-05
 timeBlocks:
-  - { id: tb-8f2k, title: Timeline prototype, start: "10:30", end: "12:00" }
+    - { id: tb-8f2k, title: Timeline prototype, start: "10:30", end: "12:00" }
 ---
 
 - [ ] call the landlord ^a7f3
 - buy coffee
-! date header as a static element
+  ! date header as a static element
 
 ## 10:30
 
@@ -127,14 +127,14 @@ timeBlocks:
 
 Task states as checkbox markers, compatible with common markdown tools:
 
-| State | Marker |
-| --- | --- |
-| open | `[ ]` |
-| started | `[/]` |
-| done | `[x]` |
-| migrated | `[>]` |
-| scheduled | `[<]` |
-| dropped | `[-]` |
+| State     | Marker |
+| --------- | ------ |
+| open      | `[ ]`  |
+| started   | `[/]`  |
+| done      | `[x]`  |
+| migrated  | `[>]`  |
+| scheduled | `[<]`  |
+| dropped   | `[-]`  |
 
 An entry gets an id (` ^a7f3`, the last token on its line) when something points at it: a link, a send, a note tied to it ([ADR 6](adr/0006-markdown-day-files-that-lose-nothing.md)). The app hides ids.
 
@@ -151,11 +151,11 @@ The server runs as a Docker container on a VPS, set up from a documented recipe.
 
 ## Platforms
 
-| Phase | Platform | How |
-| --- | --- | --- |
-| Now | macOS desktop | Tauri, `fsDocStorage` |
+| Phase      | Platform                     | How                                                            |
+| ---------- | ---------------------------- | -------------------------------------------------------------- |
+| Now        | macOS desktop                | Tauri, `fsDocStorage`                                          |
 | After sync | Phone, capture and read back | PWA from the same build, the sync storage, its own small views |
-| Later | Native iOS | Tauri iOS build of the same app, if the PWA hits a real limit |
+| Later      | Native iOS                   | Tauri iOS build of the same app, if the PWA hits a real limit  |
 
 Mobile gets its own views (capture, today, read back) on the shared model and components. The vim layer is desktop only.
 

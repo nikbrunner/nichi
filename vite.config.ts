@@ -1,0 +1,41 @@
+import { defineConfig } from "vite-plus";
+
+export default defineConfig({
+    fmt: {
+        printWidth: 100,
+        tabWidth: 4,
+        useTabs: false,
+        semi: true,
+        singleQuote: false,
+        proseWrap: "preserve",
+        sortPackageJson: false,
+        ignorePatterns: [
+            "package-lock.json",
+            "handoffs/",
+            "**/dist/",
+            "apps/nichi/src-tauri/target/",
+            "apps/nichi/src-tauri/gen/",
+            "apps/nichi/src-tauri/icons/",
+        ],
+    },
+    lint: {
+        options: {
+            typeAware: true,
+        },
+        plugins: ["typescript"],
+        env: {
+            browser: true,
+            node: true,
+        },
+        ignorePatterns: ["**/node_modules/", "**/dist/", "apps/nichi/src-tauri/"],
+        rules: {
+            "typescript/consistent-type-imports": "error",
+            "typescript/consistent-type-assertions": ["error", { assertionStyle: "never" }],
+            "typescript/no-non-null-assertion": "error",
+            "no-restricted-imports": [
+                "error",
+                { patterns: [{ group: ["../**"], message: "Import through #/ instead." }] },
+            ],
+        },
+    },
+});

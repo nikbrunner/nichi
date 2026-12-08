@@ -11,9 +11,19 @@
     ],
     "scripts": {
         "dev": "npm run dev -w @nichi/app",
-        "build": "npm run build -w @nichi/app"
+        "build": "npm run build -w @nichi/app",
+        "format": "vp fmt",
+        "lint": "vp lint --fix",
+        "verify:format": "vp fmt --check",
+        "verify:lint": "vp lint --max-warnings=0",
+        "verify:typecheck": "tsc -p packages/core && tsc -p apps/nichi",
+        "verify:rust": "cargo fmt --check --manifest-path apps/nichi/src-tauri/Cargo.toml && cargo clippy --manifest-path apps/nichi/src-tauri/Cargo.toml -- -D warnings",
+        "verify:build": "npm run build:web -w @nichi/app",
+        "verify:knip": "knip",
+        "verify:full": "npm run verify:format && npm run verify:lint && npm run verify:typecheck && npm run verify:rust && npm run verify:build && npm run verify:knip"
     },
     "devDependencies": {
+        "knip": "^6.53.0",
         "typescript": "^7.0.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
         "vite-plus": "1.9.0"

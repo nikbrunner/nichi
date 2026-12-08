@@ -91,15 +91,15 @@ The drawing's source is the Excalidraw scene [nichi · Interface terms](https://
 
 ## Modes
 
-| Term                  | Definition                                                             | Aliases to avoid |
-| --------------------- | ---------------------------------------------------------------------- | ---------------- |
-| **Block mode**        | The top level: the cursor is on a whole block.                         | navigation mode  |
-| **Block visual mode** | Selecting a block range.                                               | range mode       |
-| **Normal mode**       | Inside one block, with vim on: vim's normal mode.                      | edit mode        |
-| **Insert mode**       | Typing inside one block.                                               | write mode       |
-| **Visual mode**       | Selecting a line range.                                                |                  |
-| **Place mode**        | Moving the entry being sent over the timeline until it is placed.      | drag mode        |
-| **Day picker**        | Choosing a day for the entry being sent, on the week strip.            | date picker      |
+| Term                  | Definition                                                        | Aliases to avoid |
+| --------------------- | ----------------------------------------------------------------- | ---------------- |
+| **Block mode**        | The top level: the cursor is on a whole block.                    | navigation mode  |
+| **Block visual mode** | Selecting a block range.                                          | range mode       |
+| **Normal mode**       | Inside one block, with vim on: vim's normal mode.                 | edit mode        |
+| **Insert mode**       | Typing inside one block.                                          | write mode       |
+| **Visual mode**       | Selecting a line range.                                           |                  |
+| **Place mode**        | Moving the entry being sent over the timeline until it is placed. | drag mode        |
+| **Day picker**        | Choosing a day for the entry being sent, on the week strip.       | date picker      |
 
 ## Data
 

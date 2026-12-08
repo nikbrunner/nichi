@@ -19,16 +19,16 @@ same synthetic day on both sides: 300 lines at 5-minute resolution, 288 rows.
 
 ## Numbers
 
-| Metric | GPUI | Web |
-| --- | --- | --- |
-| Start to first frame, repeat launch | 149 ms (normal), 153 ms (long) | 73 ms first paint, cache warm; 198 ms, cache cold |
-| Start to window, first launch of a new binary | 443 ms | n/a |
-| Idle memory after 10 s, `phys_footprint` | 80 MB (normal), 97 MB (long) | 58–60 MB (normal), 88 MB (long), renderer process only |
-| Idle memory after 10 s, RSS | 77 MiB, 94.5 MiB | 167 MiB, 210 MiB, renderer process only |
-| Typing, key to frame work done, normal day | median 9.4–11.7 ms, p95 about 14 | median about 9 ms, p95 about 14 |
-| Typing, key to frame work done, long day | median 17.6–18.8 ms, p95 about 23, p99 about 23 | median 14.5 ms, p95 17.3, p99 24–30 |
-| `j` through 150 blocks at 100 ms, long day | median 17.4–19.0 ms, p95 22–23 | median 19 ms, p95 22–23 |
-| Scroll top to bottom, long day | median 8.3 ms per frame, 6 of about 2,800 frames over 16.7 ms | median 8.3 ms, 0 of about 1,900 over 16.7 ms |
+| Metric                                        | GPUI                                                          | Web                                                    |
+| --------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------ |
+| Start to first frame, repeat launch           | 149 ms (normal), 153 ms (long)                                | 73 ms first paint, cache warm; 198 ms, cache cold      |
+| Start to window, first launch of a new binary | 443 ms                                                        | n/a                                                    |
+| Idle memory after 10 s, `phys_footprint`      | 80 MB (normal), 97 MB (long)                                  | 58–60 MB (normal), 88 MB (long), renderer process only |
+| Idle memory after 10 s, RSS                   | 77 MiB, 94.5 MiB                                              | 167 MiB, 210 MiB, renderer process only                |
+| Typing, key to frame work done, normal day    | median 9.4–11.7 ms, p95 about 14                              | median about 9 ms, p95 about 14                        |
+| Typing, key to frame work done, long day      | median 17.6–18.8 ms, p95 about 23, p99 about 23               | median 14.5 ms, p95 17.3, p99 24–30                    |
+| `j` through 150 blocks at 100 ms, long day    | median 17.4–19.0 ms, p95 22–23                                | median 19 ms, p95 22–23                                |
+| Scroll top to bottom, long day                | median 8.3 ms per frame, 6 of about 2,800 frames over 16.7 ms | median 8.3 ms, 0 of about 1,900 over 16.7 ms           |
 
 How to read them:
 
@@ -100,14 +100,14 @@ GPUI's hand-off from bindings to text input and the IME. Keeping GPUI's keymap w
 
 ## Dev loop
 
-| Build | Time |
-| --- | --- |
-| Cold debug build, dependencies cached | 18.6 s |
-| Cold release build, dependencies cached | 33.5 s |
-| Incremental debug build after a one-line edit | 1.2 s |
-| Incremental release build | 3.3 s |
-| Full workspace test run, 160 tests | 7.5 s |
-| First fetch of Zed's repo for GPUI | about 160 s, about 400 MB |
+| Build                                         | Time                      |
+| --------------------------------------------- | ------------------------- |
+| Cold debug build, dependencies cached         | 18.6 s                    |
+| Cold release build, dependencies cached       | 33.5 s                    |
+| Incremental debug build after a one-line edit | 1.2 s                     |
+| Incremental release build                     | 3.3 s                     |
+| Full workspace test run, 160 tests            | 7.5 s                     |
+| First fetch of Zed's repo for GPUI            | about 160 s, about 400 MB |
 
 - **No hot reload.** Every visual change is a rebuild and relaunch. `examples/shot.rs` renders a
   state to a PNG in about 3 s without opening a window, which became the visual loop.
@@ -116,9 +116,9 @@ GPUI's hand-off from bindings to text input and the IME. Keeping GPUI's keymap w
 - **Docs are thin; the source is the documentation.** crates.io `gpui` is stuck at 0.2.2 from
   October 2025, so the app depends on Zed's main branch at a fixed revision. That revision needs
   Rust 1.100, which the repo pins in `mise.toml`. Behaviours we needed and found only in the source:
-  - measurements taken in prepaint arrive one frame late and need `window.on_next_frame` to redraw;
-  - a window that is hidden or behind others stops painting;
-  - `intercept_keystrokes` can block dispatch.
+    - measurements taken in prepaint arrive one frame late and need `window.on_next_frame` to redraw;
+    - a window that is hidden or behind others stops painting;
+    - `intercept_keystrokes` can block dispatch.
 - **API stability:** nothing broke at the pinned revision. Moving the pin is a small migration each
   time, since Zed main has no semver.
 
@@ -147,10 +147,10 @@ Would block the full app:
 ## Open items
 
 - **PARITY.md, three items open:**
-  - The done pop ignores reduced motion; GPUI can't query the setting.
-  - Rows keep their anchor on split, join and resolution changes, but don't slide or fade.
-  - The system theme is wired to follow the OS live, but that is unverified: GPUI's test contexts
-    can't simulate an appearance change.
+    - The done pop ignores reduced motion; GPUI can't query the setting.
+    - Rows keep their anchor on split, join and resolution changes, but don't slide or fade.
+    - The system theme is wired to follow the OS live, but that is unverified: GPUI's test contexts
+      can't simulate an appearance change.
 - **German layout:** check `{`, `}`, `Ctrl+/` and `^` on the real keyboard.
 - **Short time blocks:** a 30-minute time block draws as a thin card at 1H; it may be parity
   (QUESTIONS.md).

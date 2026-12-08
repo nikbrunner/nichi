@@ -159,6 +159,8 @@ The server runs as a Docker container on a VPS, set up from a documented recipe.
 
 Mobile gets its own views (capture, today, read back) on the shared model and components. The vim layer is desktop only.
 
+Every build carries the bundle identifier `haus.nbr.nichi` ([ADR 10](adr/0010-the-bundle-identifier.md)).
+
 ## Plan
 
 The stages are [milestones on GitHub](https://github.com/nikbrunner/nichi/milestones), and the work and the open decisions are their issues. An open decision carries the `decision` label.

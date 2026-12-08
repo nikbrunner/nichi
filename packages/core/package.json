@@ -1,0 +1,11 @@
+{
+    "name": "@nichi/core",
+    "private": true,
+    "type": "module",
+    "imports": {
+        "#/*": "./src/*"
+    },
+    "exports": {
+        ".": "./src/index.ts"
+    }
+}

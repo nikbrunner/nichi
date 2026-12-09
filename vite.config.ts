@@ -11,6 +11,7 @@ export default defineConfig({
         sortPackageJson: false,
         ignorePatterns: [
             "package-lock.json",
+            "**/routeTree.gen.ts",
             "handoffs/",
             "**/dist/",
             "apps/nichi/src-tauri/target/",
@@ -27,7 +28,12 @@ export default defineConfig({
             browser: true,
             node: true,
         },
-        ignorePatterns: ["**/node_modules/", "**/dist/", "apps/nichi/src-tauri/"],
+        ignorePatterns: [
+            "**/node_modules/",
+            "**/dist/",
+            "**/routeTree.gen.ts",
+            "apps/nichi/src-tauri/",
+        ],
         rules: {
             "typescript/consistent-type-imports": "error",
             "typescript/consistent-type-assertions": ["error", { assertionStyle: "never" }],

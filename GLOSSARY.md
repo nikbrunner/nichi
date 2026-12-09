@@ -109,6 +109,8 @@ The drawing's source is the Excalidraw scene [nichi · Interface terms](https://
 | **Day file**    | The Markdown file that holds one day.                | note, document            |
 | **Theme**       | The set of colours the interface uses.               | skin, colour scheme       |
 | **Sync server** | The server you host that keeps devices in step.      | backend, cloud            |
+| **Store**       | The open days in memory, held in TanStack Store.     | state, cache              |
+| **Storage**     | The layer that reads and writes files, `DocStorage`. | store, persistence        |
 
 ## Relationships
 

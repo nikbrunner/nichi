@@ -1,0 +1,17 @@
+:root {
+    --color-line: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    --color-line-subtle: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    --color-rule: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    --color-hour-line: color-mix(in srgb, var(--color-accent) 75%, transparent);
+    --color-minute-line: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    --color-accent-subtle: color-mix(in srgb, var(--color-accent) 70%, var(--color-paper));
+    --color-surface: color-mix(in srgb, var(--color-accent) 14%, var(--color-paper));
+    --color-hover: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    --color-selection: color-mix(in srgb, var(--color-accent) 28%, transparent);
+    --color-selected: color-mix(in srgb, var(--color-ink) 10%, transparent);
+    --color-range: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
+    --color-scrollbar: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    --color-scrollbar-hover: color-mix(in srgb, var(--color-accent) 65%, transparent);
+    --color-shadow: color-mix(in srgb, var(--color-ink) 14%, transparent);
+    --color-shadow-subtle: color-mix(in srgb, var(--color-ink) 8%, transparent);
+}

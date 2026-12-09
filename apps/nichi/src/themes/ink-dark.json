@@ -1,0 +1,11 @@
+{
+    "name": "ink-dark",
+    "appearance": "dark",
+    "colors": {
+        "paper": "#000000",
+        "ink": "#ffffff",
+        "muted": "#9a9a9a",
+        "accent": "#ffffff",
+        "alert": "#f08c70"
+    }
+}

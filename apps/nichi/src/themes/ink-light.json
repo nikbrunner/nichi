@@ -1,0 +1,11 @@
+{
+    "name": "ink-light",
+    "appearance": "light",
+    "colors": {
+        "paper": "#ffffff",
+        "ink": "#000000",
+        "muted": "#6b6b6b",
+        "accent": "#000000",
+        "alert": "#a1361f"
+    }
+}

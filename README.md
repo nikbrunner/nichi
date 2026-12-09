@@ -23,7 +23,7 @@ npm run dev          # opens the app in a Tauri window
 
 ## Checks
 
-The pre-commit hook checks format and lint. The pre-push hook runs `npm run verify:full`: format, lint, the type checks, `cargo fmt` and `clippy`, the web build and Knip. Each check is also a `verify:*` script in `package.json`.
+The pre-commit hook checks format and lint. The pre-push hook runs `npm run verify:full`: format, lint, the type checks, the unit tests, `cargo fmt` and `clippy`, the web build and Knip. Each check is also a `verify:*` script in `package.json`.
 
 `npm run format` and `npm run lint` fix what they can.
 

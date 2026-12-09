@@ -16,3 +16,4 @@ Each record holds one decision and why it was made, in Michael Nygard's shape.
 | [0008 Time blocks live in the frontmatter](0008-time-blocks-live-in-the-frontmatter.md)   | Accepted |
 | [0009 Storage moves text with versions](0009-storage-moves-text-with-versions.md)         | Accepted |
 | [0010 The bundle identifier](0010-the-bundle-identifier.md)                               | Accepted |
+| [0011 Themes give base colours, nichi mixes the rest](0011-themes-give-base-colours.md)   | Accepted |

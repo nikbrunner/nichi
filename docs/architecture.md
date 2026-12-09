@@ -70,6 +70,8 @@ Rules:
 
 A theme is a JSON file for one appearance that gives every nichi token a colour ([ADR 5](adr/0005-themes-are-token-files.md)). Components use only the tokens.
 
+A theme gives the base colours, and `apps/nichi/src/styles/variables/colors.css` derives every other colour from them ([ADR 11](adr/0011-themes-give-base-colours.md)).
+
 ## Storage
 
 Storage moves file texts with versions, and the core parses, splices and merges ([ADR 9](adr/0009-storage-moves-text-with-versions.md)).

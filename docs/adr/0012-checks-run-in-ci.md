@@ -1,6 +1,6 @@
 # 12. Checks run in CI
 
-- Status: Accepted
+- Status: Accepted, its runner superseded by [ADR 14](0014-ci-runs-on-linux.md)
 - Date: 2026-12-09
 
 ## Context

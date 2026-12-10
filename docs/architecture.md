@@ -38,22 +38,21 @@ Repo conventions follow the `nbr-repo-conventions` and `nbr-repo-setup` skills.
 
 ## Layers
 
-nichi is a Vite+ workspace with the core in `packages/core` ([ADR 4](adr/0004-a-workspace-with-a-shared-core.md)).
+nichi is a Vite+ workspace with the core in `packages/core` ([ADR 4](adr/0004-a-workspace-with-a-shared-core.md)). The core is grouped by domain, and in the app the routes are the views ([ADR 13](adr/0013-folders-by-domain-routes-as-views.md)).
 
 ```
-packages/core/
-  model/         day, block, entry, time block, marks, scheduling rules
-  commands/      every change to the model, as pure functions
+packages/core/src/
+  day/           the day, its day file (parse, splice) and the three-way merge
+  entry/         entries, types, task states
+  time-block/    time blocks and stretching them
+  timeline/      minutes, resolution, blocks, split and join
   keymap/        parses the keymap data, resolves a key through the context stack to a command
-  format/        day file text -> model, and changes spliced back into the text
-  merge/         three-way merge of a day's text
   storage/       the DocStorage interface and memoryDocStorage
 apps/nichi/
+  src/routes/    TanStack Router routes, one per view; `-` folders hold a route's own pieces
+  src/components/  every component, shared by the views
   src/store/     the open days in TanStack Store, the undo stack
   src/api/       fsDocStorage over Tauri's fs plugin, Query hooks for calendars
-  src/components/  styled building blocks
-  src/partials/  compositions without own styles
-  src/routes/    TanStack Router routes
   src-tauri/     thin shell: folder picker, fs scope, watching, window, menu
 apps/cli/        from the agents stage: the CLI, with a DocStorage over node:fs
 apps/server/     from the sync stage: the sync server

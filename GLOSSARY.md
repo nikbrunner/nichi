@@ -10,17 +10,17 @@ The drawing's source is the Excalidraw scene [nichi · Interface terms](https://
 
 ### Across views
 
-| Term                | Definition                                                                   | Aliases to avoid            |
-| ------------------- | ---------------------------------------------------------------------------- | --------------------------- |
-| **View**            | One whole screen of nichi: a calendar view or the notes view.                | page, screen, mode          |
-| **Calendar view**   | A view along time: the day, week, month or year view.                        | calendar (alone)            |
-| **Pane**            | An area of a view that the cursor can be in, switched with a key of its own. | panel, section, window      |
-| **Block**           | A place the cursor can take as a whole inside a pane, in block mode.         | cell, row, slot             |
-| **Block range**     | Several blocks next to each other in one pane.                               | selection                   |
-| **Cursor**          | Where you are: a block in block mode, a character inside a block.            | focus, selection            |
-| **Status line**     | The mode, what the cursor is on, and the resolution switch.                  | status bar, footer          |
-| **Key hints**       | The keys that work where the cursor is, with what each does.                 | cheatsheet, help, which-key |
-| **Command palette** | Find and run any command by its name.                                        | launcher, quick open        |
+| Term                | Definition                                                                       | Aliases to avoid            |
+| ------------------- | -------------------------------------------------------------------------------- | --------------------------- |
+| **View**            | One whole screen of nichi: a calendar view or the notes view.                    | page, screen, mode          |
+| **Calendar view**   | A view along time: the day, week, month or year view.                            | calendar (alone)            |
+| **Pane**            | An area of the window, moved and sized in pane mode. Most panes take the cursor. | panel, section, window      |
+| **Block**           | A place the cursor can take as a whole inside a pane, in block mode.             | cell, row, slot             |
+| **Block range**     | Several blocks next to each other in one pane.                                   | selection                   |
+| **Cursor**          | Where you are: a block in block mode, a character inside a block.                | focus, selection            |
+| **Status line**     | The mode, what the cursor is on, and the resolution switch.                      | status bar, footer          |
+| **Key hints**       | The keys that work where the cursor is, with what each does.                     | cheatsheet, help, which-key |
+| **Command palette** | Find and run any command by its name.                                            | launcher, quick open        |
 
 ### Day view
 
@@ -91,15 +91,16 @@ The drawing's source is the Excalidraw scene [nichi · Interface terms](https://
 
 ## Modes
 
-| Term                  | Definition                                                        | Aliases to avoid |
-| --------------------- | ----------------------------------------------------------------- | ---------------- |
-| **Block mode**        | The top level: the cursor is on a whole block.                    | navigation mode  |
-| **Block visual mode** | Selecting a block range.                                          | range mode       |
-| **Normal mode**       | Inside one block, with vim on: vim's normal mode.                 | edit mode        |
-| **Insert mode**       | Typing inside one block.                                          | write mode       |
-| **Visual mode**       | Selecting a line range.                                           |                  |
-| **Place mode**        | Moving the entry being sent over the timeline until it is placed. | drag mode        |
-| **Day picker**        | Choosing a day for the entry being sent, on the week strip.       | date picker      |
+| Term                  | Definition                                                         | Aliases to avoid |
+| --------------------- | ------------------------------------------------------------------ | ---------------- |
+| **Block mode**        | The top level: the cursor is on a whole block.                     | navigation mode  |
+| **Block visual mode** | Selecting a block range.                                           | range mode       |
+| **Normal mode**       | Inside one block, with vim on: vim's normal mode.                  | edit mode        |
+| **Insert mode**       | Typing inside one block.                                           | write mode       |
+| **Visual mode**       | Selecting a line range.                                            |                  |
+| **Place mode**        | Moving the entry being sent over the timeline until it is placed.  | drag mode        |
+| **Pane mode**         | Moving between panes, and sizing them. A key of its own enters it. | window mode      |
+| **Day picker**        | Choosing a day for the entry being sent, on the week strip.        | date picker      |
 
 ## Data
 
@@ -115,7 +116,8 @@ The drawing's source is the Excalidraw scene [nichi · Interface terms](https://
 ## Relationships
 
 - A **View** has one or more **Panes**. A **Pane** has one or more **Blocks**.
-- The **Anytime pane** has exactly one **Block**, so the cursor goes straight to normal mode there.
+- The **Anytime pane** has exactly one **Block**. The cursor starts in normal mode there, and `Esc` goes up to block mode.
+- The **Status line** is a **Pane** the cursor never enters.
 - A **Day** has exactly one **Anytime block** and one **Timeline**.
 - The **Resolution** cuts the **Timeline** into **Blocks**. **Split** and **Join** change single **Blocks** without changing the **Resolution**.
 - A **Time block** covers part of the **Timeline**. Two **Time blocks** never overlap.
